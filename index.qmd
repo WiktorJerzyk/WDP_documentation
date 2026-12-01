@@ -21,13 +21,12 @@ projektem
 DOKUMENTACJA PROJEKTU 
 │
 ├── 1. Koncepcja organizacji
-│      └──
 │
 ├── 2. Koncepcja SOC
-│      ├── 2.1. Warstwa organizacyjna
-│      ├── 2.2. Warstwa ludzka
-│      ├── 2.3. Warstwa technologiczna
-│      └── 
+│      ├── 2.1. Elementy ramowej anlizy ryzyka
+│      ├── 2.2. Warstwa organizacji
+│      ├── 2.3. Warstwa ludzka
+│      └── 2.4  Warstwa technologii
 │
 └── 3. Koncepcja ataków
        └──

@@ -1,0 +1,95 @@
+
+/* KONTENER ZAKŁADEK */
+.tabs {
+  display: flex;
+  /* gap: 4px; */
+  border-bottom: 2px solid var(--bs-border-color);
+  flex-wrap: wrap;
+}
+
+/* NIEAKTYWNE ZAKŁADKI */
+.tab {
+  padding: 12px 24px;
+  border: 1px solid #198754;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+
+  background-color: #d1e7dd;
+  color: #14532d;
+
+  transition: 0.2s;
+}
+
+/* NAJECHANIE MYSZKĄ */
+.tab:hover {
+  background-color: #a3cfbb;
+  color: #0f3d25;
+}
+
+/* AKTYWNA ZAKŁADKA */
+.tab.active {
+  background-color: #198754;
+  color: #ffffff;
+  border-color: #198754;
+}
+
+/* PANEL Z TREŚCIĄ */
+.tab-content {
+  display: none;
+  padding: 20px;
+
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+
+  border: 1px solid var(--bs-border-color);
+  border-top: 3px solid #198754;
+
+  border-radius: 0 0 6px 6px;
+}
+
+/* WIDOCZNA TREŚĆ */
+.tab-content.active {
+  display: block;
+}
+
+/* Drugi optionBox */
+.process-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.process-tabs button {
+  padding: 10px 14px;
+  border: 1px solid #198754;
+  border-radius: 6px;
+  background: #d1e7dd;
+  color: #14532d;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.process-tabs button.active {
+  background: #198754;
+  color: white;
+}
+
+.process-panel {
+  display: none;
+  padding: 18px;
+  border: 1px solid var(--bs-border-color);
+  border-left: 4px solid #198754;
+  border-radius: 6px;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  line-height: 1.6;
+}
+
+.process-panel.active {
+  display: block;
+}

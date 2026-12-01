@@ -1,11 +1,11 @@
 
 (() => {
   const risks = [
-    { id: "R1", name: "Project delay", probability: 4, impact: 5 },
-    { id: "R2", name: "Budget overrun", probability: 3, impact: 4 },
-    { id: "R3", name: "Staff shortage", probability: 2, impact: 3 },
-    { id: "R4", name: "Technical failure", probability: 5, impact: 5 },
-    { id: "R5", name: "Supplier issues", probability: 1, impact: 5 },
+    { id: "R1", name: "Ransomware", probability: 4, impact: 5 },
+    { id: "R2", name: "Złośliwe oprogramowanie na urządzeniu klienta	", probability: 3, impact: 4 },
+    { id: "R3", name: "Phishing", probability: 2, impact: 3 },
+    { id: "R4", name: "Atak na aplikację internetową", probability: 5, impact: 5 },
+    { id: "R5", name: "Awaria lub zakłócenie łączności", probability: 1, impact: 5 },
     { id: "R6", name: "Service disruption", probability: 5, impact: 1 },
     { id: "R7", name: "Data loss", probability: 2, impact: 4 }
   ];

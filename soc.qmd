@@ -2,7 +2,7 @@
 number-sections: false
 format:
   html:
-    css: [tools/hierarchia.css, tools/riskRegister.css, tools/coloring.css]
+    css: [tools/hierarchia.css, tools/riskRegister.css, tools/coloring.css,tools/optionBox-inf.css]
 ---
 # Koncepcja SOC
 
@@ -15,12 +15,12 @@ Główne elementy tej części dokumentacji to:
 * [Warstwa technologiczna SOC](#wt)
 
 ## Ramowa analiza ryzyka {#rar}
-Ramowa analiza ryzyka organizacji wynika z infrastruktury oraz systemów posiadanych przez organizację. Określenie tych komponentów pozwala na zidentyfikowanie potencjalnych zagrożeń i słabych punktów organizacji oraz na określenie przykładowych sposobów radzenia sobie z danymi zagrożeniami.
+Ramowa analiza ryzyka organizacji wynika z infrastruktury oraz systemów posiadanych przez organizację. Określenie tych komponentów pozwala na zidentyfikowanie potencjalnych zagrożeń i słabych punktów organizacji oraz na określenie przykładowych sposobów radzenia sobie z zagrożeniami.
 
 ### Infrastruktura oraz systemy posiadane przez organizację {#sec-infrastruktura}
-#### Schemat hierarchii organizacji
 
 ```{=html}
+<figure>
 <table class="custom-grid-table">
   <!-- Wiersz 1 -->
   <tr>
@@ -57,9 +57,16 @@ Ramowa analiza ryzyka organizacji wynika z infrastruktury oraz systemów posiada
     <td colspan="2"></td> <!-- Puste miejsce pod spodem dla zachowania kolumn -->
     <td colspan="2" class="layer-mint-lighter">Pracownicy</td>
   </tr>
+  
 </table>
+<figcaption class="figure-caption">Rysunek: Schemat hierarchii organizacji</figcaption>
+</figure>
+
 ```
+:::{.callout}
+
 Powyższy schemat przedstawia hierarchię organizacji. Pod zarząd podlegają wszystkie działy.  **Centrum Operacji Bezpieczeństwa (SOC)** jest tworzony poprzez skuteczną współpracę **działu bezpieczeństwa** oraz **działu IT**. Oddziały poszczególnych miast również podlegają zarządowi. Kierownictwo księgowi oraz pracownicy oddziałów odpowiednio należą i odpowiadają przed konkretnymi działami istnejącymi w organizacji (Działy: HR, marketingu, konserwacji, prawny oraz księgowości).
+:::
 
 #### Systemy posiadane przez organizację oraz zasoby udostępniane oddziałom
 
@@ -76,52 +83,291 @@ Powyższy schemat przedstawia hierarchię organizacji. Pod zarząd podlegają ws
   </figure>
 </div>
 ```
+:::{.callout}
+Powyższy schemat przedstawia symboliczny przepływ danych oraz dostęp do zasobów infrastruktury organizacji. Niższej przedstawiono dokładniejszy opis systemów posiadanych przez organizację.
+:::
 
-Główna centrala posiada dedykowane serwery oraz chmurę dla pracowników. Istnieją też specjalne punkty kopii zapasowych, zlokalizowane w innych miejscach - wykonujące cykliczne backup'y centra danych.
+Na podstawie przyjętych założeń dotyczących działalności organizacji oraz jej struktury organizacyjnej wskazać można następujące główne obszary infrastruktury i systemów informatycznych.
 
-* Chmura organizacji pozwala pracownikom na wymienianie się dokumetami biurowymi oraz przechowywanie ich. 
-* Wewnętrzy serwer poczty pozwala na bezpieczną wymiane informacji w firmie
-* Serwery Web służą do obsługi forum oraz dedykowanych narzędzi do obsługi partnerów 
-  * W strefie zdemilitaryzowanej istnieje dodatkowy serwer Web, ktory udostępnia cykliczne informacje dla inwestorów
-  * Jest też witryna internetowa dostępna publicznie, która posiada podstawowe informacje o organizacji oraz umożliwia na rejestracje wizity serwisowych.
-* Bazy danych przechowują informacje o naprawianych wcześniej komputerach.
-  * Serwisanci korzystają z bazy danych, aby patrzeć na potencjalne rozwiązania problemów, które już wcześniej mogły wystąpić.
-  * Serwisanci dodają również w bazie danych nowe wpisy dotyczące serwisowania sprzętu
-* W centrum danych jest zlokalizowany system ERP/CRM
+```{=html}
+<div class="tabs">
+  <button class="tab active" onclick="zmienTab(0)">Infrastruktura centralna</button>
+  <button class="tab" onclick="zmienTab(1)">Infrastruktura oddziałowa</button>
+  <button class="tab" onclick="zmienTab(2)">Systemy publicznie</button>
+  <button class="tab" onclick="zmienTab(3)">Kopie zapasowe</button>
+</div>
 
-Niektóre działy organizacji działają hybrydowo, lecz większość w znacznej mierze korzystaa z zasobów chmurowych.<br><br>
-Przez duże rozproszenie firmy działy takie jak: dział HR, dział prawny i dział marketingu w znacznej mierze wymagają wsparcia systemów IT dla poprawnego działania.<br><br>
-Pracownicy serwisujący sprzęt komputerowy nie potrzebują wsparcia IT dla poprawnego działania. System IT natomiast znacznie przyspiesza ich pracę i pomaga im w skutecznym serwisowaniu sprzętu.<br><br>
+<div class="tab-content active">
+  <h1 style="margin: 0 0 10px 0; padding: 0;">Infrastruktura centralna</h1>
+  <p><strong>a)</strong> Główne centrum danych, zlokalizowane w siedzibie organizacji w Poznaniu, odpowiedzialne za utrzymywanie najważniejszych systemów informatycznych.</p>
 
-Wsród kluczowych zasobów organizacji, wyróżnić można bazy danych, które przechowują dane naszych klientów indywidualnych i biznesowych.<br><br>
+  <p><strong>b)</strong> Dedykowane serwery organizacji, przeznaczone do przechowywania danych oraz obsługi wewnętrznych systemów.</p>
 
-Awaria lub przerwa w działaniu systemów organizacji, może spowodować paraliż pracy większości działów oraz znaczne wydłużenie pracy naszych pracowników <br><br>
+  <p><strong>c)</strong> System ERP/CRM, wspierający zarządzanie organizacją, obsługę klientów oraz procesy biznesowe.</p>
 
-Głównym źródłem zagrożeń są komputery zainfekowane, które mogą zainfekować naszą sieć i przedostać się na nasze serwery. <br><br>
+  <p><strong>d)</strong> Centralne bazy danych, przechowujące informacje o klientach, naprawianych urządzeniach, historii serwisowej oraz realizowanych usługach.</p>
 
-Słabym punktem mogą być niewykwalifikowani ludzie z różnych działów, którzy przez błąd systemu lub awarie mogą mieć przywileje większe niż powinni. Taka podatność, wykorzystana w odpowiedni sposób może doprowadzić do wycieku danych <br>
+  <p><strong>e)</strong> Wewnętrzny serwer pocztowy, wykorzystywany do komunikacji pomiędzy pracownikami oraz poszczególnymi działami organizacji.</p>
 
+  <p><strong>f)</strong> Chmurowa przestrzeń organizacji, umożliwiająca pracownikom przechowywanie, udostępnianie i wymianę dokumentów.</p>
+
+  <p><strong>g)</strong> Infrastruktura sieciowa umożliwiająca komunikację pomiędzy centralą a osiemnastoma oddziałami organizacji.</p>
+
+  <p><strong>h)</strong> Systemy informatyczne wspierające pracę Działu IT oraz Działu Bezpieczeństwa, w tym rozwiązania wykorzystywane do monitorowania i zarządzania bezpieczeństwem infrastruktury.</p>
+</div>
+
+<div class="tab-content">
+  <h1 style="margin: 0 0 10px 0; padding: 0;">Infrastruktura oddziałowa</h1>
+   <p><strong>a)</strong> Lokalne sieci komputerowe, umożliwiające komunikację pomiędzy stanowiskami pracowników oraz centralnymi systemami organizacji.</p>
+
+  <p><strong>b)</strong> Stanowiska komputerowe wykorzystywane przez techników, kierowników oraz pozostałych pracowników oddziałów.</p>
+
+  <p><strong>c)</strong> Urządzenia diagnostyczne i serwisowe, wykorzystywane do przeprowadzania testów, konserwacji oraz napraw sprzętu elektronicznego.</p>
+
+  <p><strong>d)</strong> Urządzenia klientów, w tym komputery i inne urządzenia elektroniczne, poddawane diagnostyce, naprawie oraz testom serwisowym.</p>
+
+  <p><strong>e)</strong> Dostęp do centralnych baz danych, umożliwiający pracownikom sprawdzanie historii napraw oraz wprowadzanie informacji o realizowanych usługach.</p>
+
+  <p><strong>f)</strong> Dostęp do systemów ERP/CRM, wspierających obsługę klientów, zarządzanie zleceniami oraz codzienną działalność oddziałów.</p>
+
+  <p><strong>g)</strong> Lokalna infrastruktura sieciowa oraz urządzenia umożliwiające dostęp do usług centralnych i chmurowych.</p>
+</div>
+
+<div class="tab-content">
+  <h1 style="margin: 0 0 10px 0; padding: 0;">Systemy publicznie dostępne oraz usługi zewnętrzne</h1>
+   <p><strong>a)</strong> Publiczna witryna internetowa organizacji, prezentująca informacje o firmie oraz umożliwiająca rejestrację wizyt serwisowych.</p>
+
+  <p><strong>b)</strong> Portal obsługi partnerów, umożliwiający współpracującym podmiotom korzystanie z udostępnionych usług i informacji.</p>
+
+  <p><strong>c)</strong> Forum internetowe, stanowiące przestrzeń komunikacji pomiędzy użytkownikami.</p>
+
+  <p><strong>d)</strong> Serwer Web zlokalizowany w strefie DMZ, udostępniający cykliczne informacje i raporty dla inwestorów.</p>
+
+  <p><strong>e)</strong> Usługi chmurowe wykorzystywane do przechowywania dokumentów oraz współpracy pomiędzy pracownikami.</p>
+
+  <p><strong>f)</strong> Media społecznościowe organizacji, w tym YouTube, LinkedIn, Twitter oraz własne forum.</p>
+</div>
+
+<div class="tab-content">
+  <h1 style="margin: 0 0 10px 0; padding: 0;">Infrastruktura kopii zapasowych:</h1>
+  <p><strong>a)</strong> Wydzielone punkty przechowywania kopii zapasowych, zlokalizowane poza głównym centrum danych.</p>
+
+  <p><strong>b)</strong> Systemy wykonujące cykliczne kopie zapasowe najważniejszych danych organizacji.</p>
+
+  <p><strong>c)</strong> Kopie zapasowe baz danych, dokumentów firmowych oraz informacji niezbędnych do odtworzenia działania systemów organizacji.</p>
+
+
+</div>
+
+<script>
+function zmienTab(n) {
+  document.querySelectorAll('.tab').forEach((el, i) => {
+    el.classList.toggle('active', i === n);
+  });
+
+  document.querySelectorAll('.tab-content').forEach((el, i) => {
+    el.classList.toggle('active', i === n);
+  });
+}
+</script>
+```
 
 
 ### Znaczenie posiadanych systemów i zasobów dla organizacji
+
+W ramach określenia znaczenia systemów informatycznych dla działalności organizacji przyjęto następującą skalę zależności od technologii IT:
+
+* **Zależność krytyczna** – brak dostępu do systemów IT uniemożliwia realizację danego obszaru działalności lub powoduje poważne zakłócenie funkcjonowania organizacji.
+* **Zależność wysoka** – brak dostępu do systemów IT znacząco utrudnia realizację zadań, powodując opóźnienia i obniżenie efektywności pracy.
+* **Zależność niska** – systemy IT wspierają realizację zadań, jednak ich czasowa niedostępność nie uniemożliwia całkowicie prowadzenia działalności.
+* **Zależność pomijalna** – dany obszar może funkcjonować bez istotnego wsparcia systemów IT.
+
+Dla organizacji wskazano następujące obszary wymagające wsparcia technologicznego: 
+
+```{=html}
+<div id="procesy">
+
+  <div class="process-tabs">
+    <button class="active" onclick="wybierzProces(0)">1. Obsługa klientów</button>
+    <button onclick="wybierzProces(1)">2. Dane klientów</button>
+    <button onclick="wybierzProces(2)">3. Zarządzanie</button>
+    <button onclick="wybierzProces(3)">4. Bezpieczeństwo</button>
+    <button onclick="wybierzProces(4)">5. Komunikacja</button>
+    <button onclick="wybierzProces(5)">6. HR i prawo</button>
+    <button onclick="wybierzProces(6)">7. Partnerzy</button>
+    <button onclick="wybierzProces(7)">8. Marketing</button>
+    <button onclick="wybierzProces(8)">9. Diagnostyka</button>
+  </div>
+
+  <div class="process-panel active">
+    <h3>1. Obsługa klientów oraz realizacja usług serwisowych</h3>
+    <p><strong>Zależność od systemów IT:</strong> wysoka.</p>
+    <p>Systemy informatyczne wspierają rejestrowanie wizyt, przyjmowanie zleceń, ewidencjonowanie napraw oraz komunikację z klientami. Dostęp do historii serwisowej urządzeń pozwala technikom na szybsze diagnozowanie problemów. Niedostępność tych systemów utrudniałaby obsługę klientów, jednak część czynności mogłaby być czasowo wykonywana w sposób ręczny.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>2. Przechowywanie danych klientów oraz historii serwisowej</h3>
+    <p><strong>Zależność od systemów IT:</strong> krytyczna.</p>
+    <p>Centralne bazy danych przechowują informacje o klientach, urządzeniach oraz historii przeprowadzonych napraw. Ich niedostępność lub utrata mogłaby znacząco zakłócić działalność oddziałów, utrudnić realizację usług oraz doprowadzić do utraty istotnych informacji biznesowych.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>3. Zarządzanie organizacją i jej codziennym funkcjonowaniem</h3>
+    <p><strong>Zależność od systemów IT:</strong> wysoka.</p>
+    <p>System ERP/CRM oraz infrastruktura komunikacyjna wspierają zarządzanie zleceniami, dokumentacją, pracownikami i procesami biznesowymi. Ich niedostępność mogłaby utrudnić koordynację pracy osiemnastu oddziałów oraz komunikację pomiędzy centralą a placówkami.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>4. Zarządzanie bezpieczeństwem infrastruktury informatycznej</h3>
+    <p><strong>Zależność od systemów IT:</strong> krytyczna / wysoka.</p>
+    <p>Dział Bezpieczeństwa oraz Dział IT odpowiadają za ochronę infrastruktury organizacji, monitorowanie potencjalnych zagrożeń oraz reagowanie na incydenty. Dostęp do odpowiednich narzędzi informatycznych jest niezbędny do skutecznego wykrywania i obsługi zagrożeń.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>5. Komunikacja wewnętrzna i wymiana dokumentów</h3>
+    <p><strong>Zależność od systemów IT:</strong> wysoka.</p>
+    <p>Wewnętrzny serwer pocztowy oraz przestrzeń chmurowa umożliwiają komunikację pomiędzy pracownikami, wymianę dokumentów i współpracę pomiędzy działami. Ich niedostępność powodowałaby opóźnienia w realizacji codziennych zadań.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>6. Zarządzanie zasobami ludzkimi i sprawami formalno-prawnymi</h3>
+    <p><strong>Zależność od systemów IT:</strong> wysoka.</p>
+    <p>Działy HR oraz prawny korzystają z dokumentacji elektronicznej i systemów informatycznych wspierających zarządzanie organizacją. Brak dostępu do tych zasobów utrudniałby realizację procesów kadrowych, administracyjnych i prawnych.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>7. Współpraca z partnerami biznesowymi</h3>
+    <p><strong>Zależność od systemów IT:</strong> wysoka.</p>
+    <p>Portal partnerski umożliwia wymianę informacji i korzystanie z usług udostępnianych przez organizację. Jego niedostępność może negatywnie wpłynąć na współpracę z podmiotami zewnętrznymi.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>8. Komunikacja zewnętrzna i marketing</h3>
+    <p><strong>Zależność od systemów IT:</strong> niska / wysoka.</p>
+    <p>Witryna internetowa, media społecznościowe oraz forum wspierają komunikację z klientami i budowanie wizerunku organizacji. Czasowa niedostępność tych zasobów nie musi bezpośrednio zatrzymać działalności serwisowej, jednak może negatywnie wpłynąć na reputację firmy i ograniczyć kontakt z klientami.</p>
+  </div>
+
+  <div class="process-panel">
+    <h3>9. Diagnostyka oraz testowanie urządzeń elektronicznych</h3>
+    <p><strong>Zależność od systemów IT:</strong> niska / wysoka.</p>
+    <p>Pracownicy oddziałów mogą wykonywać część czynności serwisowych bez dostępu do centralnych systemów informatycznych. Narzędzia IT wspierają jednak diagnostykę, analizę wcześniejszych przypadków oraz dokumentowanie wyników napraw. Ich niedostępność może wydłużyć czas realizacji usług.</p>
+  </div>
+
+</div>
+
+<script>
+function wybierzProces(n) {
+  const kontener = document.getElementById('procesy');
+
+  kontener.querySelectorAll('.process-tabs button')
+    .forEach((el, i) => {
+      el.classList.toggle('active', i === n);
+    });
+
+  kontener.querySelectorAll('.process-panel')
+    .forEach((el, i) => {
+      el.classList.toggle('active', i === n);
+    });
+}
+</script>
+```
+
+
+:::{.callout}
+Na podstawie powyższej klasyfikacji można wskazać zasoby o szczególnym znaczeniu dla organizacji. Należą do nich przede wszystkim centralne bazy danych, systemy ERP/CRM, infrastruktura sieciowa łącząca oddziały z centralą, serwery oraz systemy wykorzystywane do zapewnienia bezpieczeństwa.
+
+Zasoby te powinny podlegać szczególnej ochronie ze względu na ich znaczenie dla ciągłości działania organizacji, poufności informacji klientów oraz prawidłowej realizacji usług serwisowych.
+:::
 
 ### Analiza zagrożeń
 Na podstawie powyższych systemów i zasobów posiadanych przez organizację oraz
 na podstawie hierarchii organizacji określić można zagrożenia, ich źródła, potencjalne
 techniki ataku na organizację, słabe punkty oraz poziomy ryzyka akceptowalnego.
 
-#### wybrane źródła zagrożeń
-* Komputery serwisowane przez oddziały organizacji posiadać mogą złośliwe
-oprogramowanie takie jak (napisz co to może powodować):
+### Wybrane źródła zagrożeń
+* **Cyberprzestępcy** – osoby lub grupy działające w celu osiągnięcia korzyści finansowych, np. poprzez kradzież danych klientów, wymuszanie okupu za pomocą ransomware lub uzyskanie nieautoryzowanego dostępu do systemów organizacji.
+* **Zorganizowane grupy cyberprzestępcze** – podmioty mogące prowadzić bardziej zaawansowane działania ukierunkowane na kradzież informacji biznesowych, danych klientów lub zakłócenie działalności organizacji.
+* **Zagrożenia wewnętrzne** – pracownicy lub współpracownicy, którzy świadomie lub nieumyślnie mogą doprowadzić do naruszenia bezpieczeństwa, np. poprzez ujawnienie poufnych informacji, błędną konfigurację systemów lub niewłaściwe zarządzanie dostępami.
+* **Klienci oraz urządzenia zewnętrzne** – sprzęt przekazywany do naprawy może zawierać złośliwe oprogramowanie, zainfekowane pliki lub inne zagrożenia, które mogą zostać przypadkowo przeniesione do infrastruktury organizacji.
+* **Dostawcy i podwykonawcy** – podmioty zewnętrzne odpowiedzialne za dostarczanie sprzętu, oprogramowania lub usług informatycznych mogą stanowić pośrednie źródło zagrożeń, np. w przypadku naruszenia bezpieczeństwa ich infrastruktury.
+* **Konkurencja gospodarcza** – podmioty zainteresowane pozyskaniem informacji handlowych, danych klientów lub innych poufnych informacji organizacji.
+* **Haktywiści** – osoby lub grupy podejmujące działania motywowane ideologicznie lub społecznie, np. poprzez próby zakłócania dostępności publicznych usług internetowych.
+* **Script kiddies** – osoby wykorzystujące ogólnodostępne narzędzia i gotowe rozwiązania do podejmowania prób ataków, często bez pełnego zrozumienia ich działania.
+* **Zdarzenia losowe i awarie techniczne** – awarie sprzętu, przerwy w dostawie energii, uszkodzenia infrastruktury lub zdarzenia fizyczne mogące doprowadzić do niedostępności systemów.
 
-* Duża decentralizacja kierownictwa firmy powodować może:
-#### Wybrane techniki ataku
+### Wybrane techniki ataku
+* **Ataki związane ze złośliwym oprogramowaniem** – infekowanie komputerów pracowników, serwerów lub urządzeń wykorzystywanych podczas diagnostyki sprzętu klientów.
+* **Ransomware** – próby zaszyfrowania danych organizacji i wymuszenia okupu za ich odzyskanie.
+* **Phishing i socjotechnika** – nakłanianie pracowników do ujawnienia danych uwierzytelniających, otwierania złośliwych załączników lub wykonywania nieautoryzowanych działań.
+* **Kradzież poświadczeń** – pozyskiwanie danych logowania pracowników w celu uzyskania nieuprawnionego dostępu do systemów organizacji.
+* **Ataki na aplikacje internetowe** – wykorzystywanie podatności w publicznej witrynie internetowej, forum lub portalu obsługi partnerów.
+* **Ataki na łańcuch dostaw** – wykorzystywanie słabości zabezpieczeń dostawców sprzętu, oprogramowania lub usług zewnętrznych.
+* **Ataki na dostępność usług (DDoS)** – próby przeciążenia publicznie dostępnych usług internetowych i uniemożliwienia korzystania z nich przez klientów lub partnerów.
+* **Nieautoryzowany dostęp do infrastruktury** – próby uzyskania dostępu do zasobów organizacji przez wykorzystanie błędów konfiguracji lub niewłaściwie zarządzanych uprawnień.
+* **Kradzież lub utrata urządzeń** – utrata laptopów, komputerów lub innych nośników zawierających informacje organizacji.
+* **Manipulacja danymi** – nieuprawniona zmiana informacji dotyczących klientów, historii napraw, zleceń lub dokumentacji biznesowej.
+* **Ataki wykorzystujące zaufanie do urządzeń klientów** – wprowadzenie złośliwych plików lub oprogramowania do środowiska serwisowego za pośrednictwem urządzeń przekazywanych do naprawy.
+  
 
-#### Wybrane, potencjalne, słabe punkty
-* Słabe punkty wynikać mogą z dużej decentralizacji siły roboczej firmy, wyróżnić
-można słabe punkty takie jak:
-#### Poziomy akceptowalnego ryzyka
-* Akceptowalnym ryzykiem jest zainfekowanie jednego oddziału - narzucić można na niego kwarantannę
+### Wybrane, potencjalne, słabe punkty
+
+
+**Potencjalne słabości infrastrukturalne i techniczne**
+
+* **Duże rozproszenie infrastruktury** – osiemnaście oddziałów zwiększa liczbę urządzeń i lokalizacji wymagających zabezpieczenia oraz monitorowania.
+* **Niewystarczające zabezpieczenie urządzeń serwisowych** – sprzęt używany podczas diagnostyki i naprawy sprzętu klientów może przenieść złośliwe oprogramowanie do infrastruktury organizacji.
+* **Nieaktualne oprogramowanie** – ryzyko występowania niezałatanych podatności na stanowiskach komputerowych, serwerach oraz urządzeniach diagnostycznych.
+* **Błędy konfiguracji systemów informatycznych** – szczególnie w obszarze kontroli dostępu, uprawnień użytkowników oraz zabezpieczeń usług publicznie dostępnych.
+* **Niewłaściwe zabezpieczenie centralnych baz danych** – przechowujących dane klientów oraz historię serwisową.
+* **Niewystarczające odseparowanie oddziałów od centrali** – ryzyko łatwiejszego przenikania zagrożeń między oddziałami a centralnymi zasobami organizacji.
+* **Słabości systemów publicznie dostępnych** – podatności w publicznej witrynie internetowej, na forum lub w portalu obsługi partnerów.
+* **Uzależnienie oddziałów od centrali i sieci** – awaria połączeń lub systemów centralnych może utrudnić lub wstrzymać pracę oddziałów.
+* **Niewystarczające zabezpieczenie kopii zapasowych** – podatność kopii zapasowych na nieautoryzowany dostęp lub zaszyfrowanie przez złośliwe oprogramowanie.
+
+
+**Potencjalne słabości organizacyjne i ludzkie**
+
+* **Duża liczba pracowników i rozproszenie geograficzne** – utrudniają utrzymanie jednolitego poziomu świadomości bezpieczeństwa w całej organizacji.
+* **Niewystarczające szkolenia z cyberbezpieczeństwa** – szczególnie w zakresie rozpoznawania phishingu oraz innych technik socjotechnicznych.
+* **Zbyt szerokie uprawnienia** – nadawanie dostępu do systemów i danych wykraczającego poza zakres obowiązków służbowych.
+* **Niewłaściwe procedury obsługi sprzętu klientów** – brak lub nieprzestrzeganie zasad bezpiecznego przyjmowania, badania i izolowania urządzeń klientów.
+* **Niewystarczający nadzór nad dostępami** – brak pełnej kontroli nad działaniami pracowników oraz podmiotów zewnętrznych korzystających z infrastruktury.
+* **Brak standaryzacji procedur między oddziałami** – różne podejście do zasad bezpieczeństwa w poszczególnych lokalizacjach.
+* **Ryzyko przypadkowego ujawnienia danych** – pomyłki podczas codziennej pracy skutkujące wyciekiem danych klientów lub informacji biznesowych.
+* **Niewłaściwe reagowanie na incydenty** – opóźnienia lub błędy wynikające z braku wiedzy albo nieznajomości procedur reagowania.
+
+:::{.callout}
+Zidentyfikowane słabe punkty wskazują, że szczególnej uwagi wymagają zabezpieczenia centralnych zasobów informatycznych, odpowiednia izolacja urządzeń klientów wykorzystywanych w procesie serwisowym oraz zapewnienie spójnych standardów bezpieczeństwa we wszystkich oddziałach organizacji.
+:::
+
+### Poziomy akceptowalnego ryzyka
+W ramach organizacji przyjęto przykładowe poziomy akceptowalnego ryzyka, uwzględniające znaczenie poszczególnych zasobów oraz potencjalne konsekwencje wystąpienia incydentów bezpieczeństwa.
+
+Wyróżniono następujące poziomy akceptacji:
+
+* **Brak akceptacji** – ryzyko niedopuszczalne, wymagające zastosowania odpowiednich zabezpieczeń lub natychmiastowych działań ograniczających zagrożenie.
+* **Minimalna akceptacja** – ryzyko może zostać zaakceptowane wyłącznie przy zastosowaniu odpowiednich zabezpieczeń i stałym monitorowaniu.
+* **Średnia akceptacja** – ryzyko może zostać zaakceptowane, jeżeli potencjalne konsekwencje nie zagrażają istotnie ciągłości działania organizacji.
+* **Wysoka akceptacja** – organizacja dopuszcza występowanie danego ryzyka, jeżeli jego ograniczenie wiązałoby się z nieproporcjonalnymi kosztami lub nakładami.
+
+Dla poszczególnych obszarów działalności organizacji wskazać można następujące poziomy akceptacji:
+
+1. **Poufność danych klientów oraz ochrona ich danych osobowych** – brak akceptacji ryzyka.
+2. **Integralność centralnych baz danych oraz historii serwisowej** – brak akceptacji ryzyka.
+3. **Bezpieczeństwo centralnej infrastruktury serwerowej** – minimalna akceptacja ryzyka.
+4. **Ciągłość działania systemów ERP/CRM** – minimalna akceptacja ryzyka.
+5. **Ciągłość działania infrastruktury sieciowej łączącej oddziały z centralą** – minimalna / średnia akceptacja ryzyka.
+6. **Bezpieczeństwo urządzeń wykorzystywanych do serwisowania sprzętu klientów** – minimalna akceptacja ryzyka.
+7. **Czasowa niedostępność pojedynczego oddziału serwisowego** – średnia akceptacja ryzyka, pod warunkiem braku wpływu na pozostałą infrastrukturę organizacji.
+8. **Dostępność publicznej witryny internetowej** – średnia akceptacja ryzyka.
+9. **Dostępność forum internetowego i mediów społecznościowych** – średnia / wysoka akceptacja ryzyka.
+10. **Czasowa niedostępność narzędzi wspierających pracę administracyjną** – średnia akceptacja ryzyka.
+
+:::{.callout}
+Akceptacja czasowej niedostępności pojedynczego oddziału nie oznacza akceptacji rozprzestrzenienia się zagrożenia na pozostałą infrastrukturę organizacji. W przypadku wykrycia złośliwego oprogramowania w jednym z oddziałów dopuszczalne może być jego czasowe odizolowanie w celu ograniczenia potencjalnych konsekwencji incydentu.
+
+Wszystkie powyższe poziomy stanowią założenia projektowe i powinny podlegać okresowej weryfikacji przez osoby odpowiedzialne za bezpieczeństwo organizacji.
+:::
 
 #### Rejestr ryzyka
 
@@ -158,16 +404,6 @@ można słabe punkty takie jak:
 
 
 ## Warstwa ludzka{#wl}
-
-### Test:
-```{=html}
-<section class="tipBox-green">
-Centrum Operacji Bezpieczeństwa (SOC) jest tworzony poprzez skuteczną współpracę
-działu bezpieczeństwa oraz działu IT. Model bazuje na pracy wewnętrznego SOC
-wspieranym poprzez Virtual SOC (In-house SOC + vSOC), z powodu organizacji
-firmy, jej rozproszenia i skupienia głównej centrali w Poznaniu.
-</section>
-```
 
 :::{.callout}
 
