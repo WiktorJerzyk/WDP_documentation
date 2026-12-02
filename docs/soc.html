@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Koncepcja SOC – Dokumentacja SOC</title>
+<title>Elementy ramowej analizy ryzyka – Dokumentacja SOC</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./atak.html" rel="next">
+<link href="./org.html" rel="next">
 <link href="./publiczny.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -258,7 +258,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./soc.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Koncepcja SOC</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./soc.html">Koncepcja SOC</a></li><li class="breadcrumb-item"><a href="./soc.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Elementy ramowej analizy ryzyka</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -298,16 +298,45 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Koncepcja organizacji</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Koncepcja SOC</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./soc.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Koncepcja SOC</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Elementy ramowej analizy ryzyka</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./org.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Warstwa organizacji</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ludz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Warstwa ludzka</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Warstwa technologii</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./atak.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></span></a>
   </div>
 </li>
     </ul>
@@ -322,17 +351,18 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#rar" id="toc-rar" class="nav-link active" data-scroll-target="#rar">Ramowa analiza ryzyka</a>
   <ul class="collapse">
-  <li><a href="#sec-infrastruktura" id="toc-sec-infrastruktura" class="nav-link" data-scroll-target="#sec-infrastruktura">Infrastruktura oraz systemy posiadane przez organizację</a></li>
+  <li><a href="#sec-infrastruktura" id="toc-sec-infrastruktura" class="nav-link" data-scroll-target="#sec-infrastruktura">Infrastruktura oraz systemy posiadane przez organizację</a>
+  <ul class="collapse">
+  <li><a href="#systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom" id="toc-systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom" class="nav-link" data-scroll-target="#systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom">Systemy posiadane przez organizację oraz zasoby udostępniane oddziałom</a></li>
+  </ul></li>
   <li><a href="#znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji" id="toc-znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji" class="nav-link" data-scroll-target="#znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji">Znaczenie posiadanych systemów i zasobów dla organizacji</a></li>
   <li><a href="#analiza-zagrożeń" id="toc-analiza-zagrożeń" class="nav-link" data-scroll-target="#analiza-zagrożeń">Analiza zagrożeń</a></li>
   <li><a href="#wybrane-źródła-zagrożeń" id="toc-wybrane-źródła-zagrożeń" class="nav-link" data-scroll-target="#wybrane-źródła-zagrożeń">Wybrane źródła zagrożeń</a></li>
   <li><a href="#wybrane-techniki-ataku" id="toc-wybrane-techniki-ataku" class="nav-link" data-scroll-target="#wybrane-techniki-ataku">Wybrane techniki ataku</a></li>
   <li><a href="#wybrane-potencjalne-słabe-punkty" id="toc-wybrane-potencjalne-słabe-punkty" class="nav-link" data-scroll-target="#wybrane-potencjalne-słabe-punkty">Wybrane, potencjalne, słabe punkty</a></li>
   <li><a href="#poziomy-akceptowalnego-ryzyka" id="toc-poziomy-akceptowalnego-ryzyka" class="nav-link" data-scroll-target="#poziomy-akceptowalnego-ryzyka">Poziomy akceptowalnego ryzyka</a></li>
+  <li><a href="#rejestr-ryzyka" id="toc-rejestr-ryzyka" class="nav-link" data-scroll-target="#rejestr-ryzyka">Rejestr ryzyka</a></li>
   </ul></li>
-  <li><a href="#wos" id="toc-wos" class="nav-link" data-scroll-target="#wos">Warstwa organizacji</a></li>
-  <li><a href="#wl" id="toc-wl" class="nav-link" data-scroll-target="#wl">Warstwa ludzka</a></li>
-  <li><a href="#warstwa-technologicznawt" id="toc-warstwa-technologicznawt" class="nav-link" data-scroll-target="#warstwa-technologicznawt">Warstwa technologiczna{wt}</a></li>
   </ul>
 </nav>
     </div>
@@ -340,9 +370,9 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./soc.html">Koncepcja SOC</a></li><li class="breadcrumb-item"><a href="./soc.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Elementy ramowej analizy ryzyka</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Koncepcja SOC</span></h1>
+<h1 class="title"><span class="chapter-title">Elementy ramowej analizy ryzyka</span></h1>
 </div>
 
 
@@ -366,11 +396,11 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="#wl">Warstwa ludzka SOC</a></li>
 <li><a href="#wt">Warstwa technologiczna SOC</a></li>
 </ul>
-<section id="rar" class="level2">
-<h2 class="anchored" data-anchor-id="rar">Ramowa analiza ryzyka</h2>
+<section id="rar" class="level1">
+<h1>Ramowa analiza ryzyka</h1>
 <p>Ramowa analiza ryzyka organizacji wynika z infrastruktury oraz systemów posiadanych przez organizację. Określenie tych komponentów pozwala na zidentyfikowanie potencjalnych zagrożeń i słabych punktów organizacji oraz na określenie przykładowych sposobów radzenia sobie z zagrożeniami.</p>
-<section id="sec-infrastruktura" class="level3">
-<h3 class="anchored" data-anchor-id="sec-infrastruktura">Infrastruktura oraz systemy posiadane przez organizację</h3>
+<section id="sec-infrastruktura" class="level2">
+<h2 class="anchored" data-anchor-id="sec-infrastruktura">Infrastruktura oraz systemy posiadane przez organizację</h2>
 <figure class="figure">
 
 <table class="custom-grid-table caption-top table">
@@ -415,8 +445,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<section id="systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom" class="level4">
-<h4 class="anchored" data-anchor-id="systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom">Systemy posiadane przez organizację oraz zasoby udostępniane oddziałom</h4>
+<section id="systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom" class="level3">
+<h3 class="anchored" data-anchor-id="systemy-posiadane-przez-organizację-oraz-zasoby-udostępniane-oddziałom">Systemy posiadane przez organizację oraz zasoby udostępniane oddziałom</h3>
 <div class="quarto-figure quarto-figure-center">
   <figure class="figure">
     <!-- Obrazek widoczny w trybie jasnym -->
@@ -521,8 +551,8 @@ function zmienTab(n) {
 </script>
 </section>
 </section>
-<section id="znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji" class="level3">
-<h3 class="anchored" data-anchor-id="znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji">Znaczenie posiadanych systemów i zasobów dla organizacji</h3>
+<section id="znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji" class="level2">
+<h2 class="anchored" data-anchor-id="znaczenie-posiadanych-systemów-i-zasobów-dla-organizacji">Znaczenie posiadanych systemów i zasobów dla organizacji</h2>
 <p>W ramach określenia znaczenia systemów informatycznych dla działalności organizacji przyjęto następującą skalę zależności od technologii IT:</p>
 <ul>
 <li><strong>Zależność krytyczna</strong> – brak dostępu do systemów IT uniemożliwia realizację danego obszaru działalności lub powoduje poważne zakłócenie funkcjonowania organizacji.</li>
@@ -628,12 +658,12 @@ function wybierzProces(n) {
 </div>
 </div>
 </section>
-<section id="analiza-zagrożeń" class="level3">
-<h3 class="anchored" data-anchor-id="analiza-zagrożeń">Analiza zagrożeń</h3>
+<section id="analiza-zagrożeń" class="level2">
+<h2 class="anchored" data-anchor-id="analiza-zagrożeń">Analiza zagrożeń</h2>
 <p>Na podstawie powyższych systemów i zasobów posiadanych przez organizację oraz na podstawie hierarchii organizacji określić można zagrożenia, ich źródła, potencjalne techniki ataku na organizację, słabe punkty oraz poziomy ryzyka akceptowalnego.</p>
 </section>
-<section id="wybrane-źródła-zagrożeń" class="level3">
-<h3 class="anchored" data-anchor-id="wybrane-źródła-zagrożeń">Wybrane źródła zagrożeń</h3>
+<section id="wybrane-źródła-zagrożeń" class="level2">
+<h2 class="anchored" data-anchor-id="wybrane-źródła-zagrożeń">Wybrane źródła zagrożeń</h2>
 <ul>
 <li><strong>Cyberprzestępcy</strong> – osoby lub grupy działające w celu osiągnięcia korzyści finansowych, np. poprzez kradzież danych klientów, wymuszanie okupu za pomocą ransomware lub uzyskanie nieautoryzowanego dostępu do systemów organizacji.</li>
 <li><strong>Zorganizowane grupy cyberprzestępcze</strong> – podmioty mogące prowadzić bardziej zaawansowane działania ukierunkowane na kradzież informacji biznesowych, danych klientów lub zakłócenie działalności organizacji.</li>
@@ -646,8 +676,8 @@ function wybierzProces(n) {
 <li><strong>Zdarzenia losowe i awarie techniczne</strong> – awarie sprzętu, przerwy w dostawie energii, uszkodzenia infrastruktury lub zdarzenia fizyczne mogące doprowadzić do niedostępności systemów.</li>
 </ul>
 </section>
-<section id="wybrane-techniki-ataku" class="level3">
-<h3 class="anchored" data-anchor-id="wybrane-techniki-ataku">Wybrane techniki ataku</h3>
+<section id="wybrane-techniki-ataku" class="level2">
+<h2 class="anchored" data-anchor-id="wybrane-techniki-ataku">Wybrane techniki ataku</h2>
 <ul>
 <li><strong>Ataki związane ze złośliwym oprogramowaniem</strong> – infekowanie komputerów pracowników, serwerów lub urządzeń wykorzystywanych podczas diagnostyki sprzętu klientów.</li>
 <li><strong>Ransomware</strong> – próby zaszyfrowania danych organizacji i wymuszenia okupu za ich odzyskanie.</li>
@@ -662,8 +692,8 @@ function wybierzProces(n) {
 <li><strong>Ataki wykorzystujące zaufanie do urządzeń klientów</strong> – wprowadzenie złośliwych plików lub oprogramowania do środowiska serwisowego za pośrednictwem urządzeń przekazywanych do naprawy.</li>
 </ul>
 </section>
-<section id="wybrane-potencjalne-słabe-punkty" class="level3">
-<h3 class="anchored" data-anchor-id="wybrane-potencjalne-słabe-punkty">Wybrane, potencjalne, słabe punkty</h3>
+<section id="wybrane-potencjalne-słabe-punkty" class="level2">
+<h2 class="anchored" data-anchor-id="wybrane-potencjalne-słabe-punkty">Wybrane, potencjalne, słabe punkty</h2>
 <p><strong>Potencjalne słabości infrastrukturalne i techniczne</strong></p>
 <ul>
 <li><strong>Duże rozproszenie infrastruktury</strong> – osiemnaście oddziałów zwiększa liczbę urządzeń i lokalizacji wymagających zabezpieczenia oraz monitorowania.</li>
@@ -698,8 +728,8 @@ function wybierzProces(n) {
 </div>
 </div>
 </section>
-<section id="poziomy-akceptowalnego-ryzyka" class="level3">
-<h3 class="anchored" data-anchor-id="poziomy-akceptowalnego-ryzyka">Poziomy akceptowalnego ryzyka</h3>
+<section id="poziomy-akceptowalnego-ryzyka" class="level2">
+<h2 class="anchored" data-anchor-id="poziomy-akceptowalnego-ryzyka">Poziomy akceptowalnego ryzyka</h2>
 <p>W ramach organizacji przyjęto przykładowe poziomy akceptowalnego ryzyka, uwzględniające znaczenie poszczególnych zasobów oraz potencjalne konsekwencje wystąpienia incydentów bezpieczeństwa.</p>
 <p>Wyróżniono następujące poziomy akceptacji:</p>
 <ul>
@@ -732,11 +762,12 @@ function wybierzProces(n) {
 </div>
 </div>
 </div>
-<section id="rejestr-ryzyka" class="level4">
-<h4 class="anchored">Rejestr ryzyka</h4>
+</section>
+<section id="rejestr-ryzyka" class="level2">
+<h2 class="anchored" data-anchor-id="rejestr-ryzyka">Rejestr ryzyka</h2>
 <div class="risk-dashboard">
   <div class="risk-list">
-    <h3 class="anchored" data-anchor-id="rejestr-ryzyka">Rejestr ryzyk <br><span style="font-size: 0.75rem">(Proszę kliknąć w element na liście)<span></span></span></h3>
+    <h3 class="anchored">Rejestr ryzyk <br><span style="font-size: 0.75rem">(Proszę kliknąć w element na liście)<span></span></span></h3>
     <div id="risk-list"></div>
   </div>
 
@@ -744,6 +775,7 @@ function wybierzProces(n) {
     <h3 class="anchored">Tabela ryzyka</h3>
     <div id="selected-info">Wybierz ryzyko z listy.</div>
     <div id="risk-matrix"></div>
+  
     <div class="risk-legend">
       <span class="low">Niskie ryzyko</span>
       <span class="medium">Średnie ryzyko</span>
@@ -752,31 +784,14 @@ function wybierzProces(n) {
     </div>
   </div>
 </div>
+<div id="risk-details">
+  Wybierz ryzyko z listy, aby zobaczyć jego szczegóły.
+</div>
 
 <script src="tools/riskRegister.js"></script>
-</section>
-</section>
-</section>
-<section id="wos" class="level2">
-<h2 class="anchored" data-anchor-id="wos">Warstwa organizacji</h2>
-</section>
-<section id="wl" class="level2">
-<h2 class="anchored" data-anchor-id="wl">Warstwa ludzka</h2>
-<div class="callout callout-style-simple callout-none no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<p>Centrum Operacji Bezpieczeństwa (SOC) jest tworzony poprzez skuteczną współpracę działu bezpieczeństwa oraz działu IT. Model bazuje na pracy wewnętrznego SOC wspieranym poprzez Virtual SOC (In-house SOC + vSOC), z powodu organizacji firmy, jej rozproszenia i skupienia głównej centrali w Poznaniu.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="warstwa-technologicznawt" class="level2">
-<h2 class="anchored" data-anchor-id="warstwa-technologicznawt">Warstwa technologiczna{wt}</h2>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1200,8 +1215,8 @@ function wybierzProces(n) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./atak.html" class="pagination-link" aria-label="Koncepcja ataków">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./org.html" class="pagination-link" aria-label="Warstwa organizacji">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Warstwa organizacji</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -9,7 +9,12 @@ book:
   chapters:
     - index.qmd
     - publiczny.qmd
-    - soc.qmd
+    - part: "Koncepcja SOC"
+      chapters:
+        - soc.qmd
+        - org.qmd
+        - ludz.qmd
+        - tech.qmd
     - atak.qmd
 
 #bibliography: references.bib

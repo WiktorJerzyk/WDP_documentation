@@ -4,7 +4,7 @@ format:
   html:
     css: [tools/hierarchia.css, tools/riskRegister.css, tools/coloring.css,tools/optionBox-inf.css]
 ---
-# Koncepcja SOC
+# Elementy ramowej analizy ryzyka
 
 Ten dział opisuje koncepcje SOC naszej organizacji.
 Główne elementy tej części dokumentacji to:
@@ -14,10 +14,10 @@ Główne elementy tej części dokumentacji to:
 * [Warstwa ludzka SOC](#wl)
 * [Warstwa technologiczna SOC](#wt)
 
-## Ramowa analiza ryzyka {#rar}
+# Ramowa analiza ryzyka {#rar}
 Ramowa analiza ryzyka organizacji wynika z infrastruktury oraz systemów posiadanych przez organizację. Określenie tych komponentów pozwala na zidentyfikowanie potencjalnych zagrożeń i słabych punktów organizacji oraz na określenie przykładowych sposobów radzenia sobie z zagrożeniami.
 
-### Infrastruktura oraz systemy posiadane przez organizację {#sec-infrastruktura}
+## Infrastruktura oraz systemy posiadane przez organizację {#sec-infrastruktura}
 
 ```{=html}
 <figure>
@@ -68,7 +68,7 @@ Ramowa analiza ryzyka organizacji wynika z infrastruktury oraz systemów posiada
 Powyższy schemat przedstawia hierarchię organizacji. Pod zarząd podlegają wszystkie działy.  **Centrum Operacji Bezpieczeństwa (SOC)** jest tworzony poprzez skuteczną współpracę **działu bezpieczeństwa** oraz **działu IT**. Oddziały poszczególnych miast również podlegają zarządowi. Kierownictwo księgowi oraz pracownicy oddziałów odpowiednio należą i odpowiadają przed konkretnymi działami istnejącymi w organizacji (Działy: HR, marketingu, konserwacji, prawny oraz księgowości).
 :::
 
-#### Systemy posiadane przez organizację oraz zasoby udostępniane oddziałom
+### Systemy posiadane przez organizację oraz zasoby udostępniane oddziałom
 
 ```{=html}
 <div class="quarto-figure quarto-figure-center">
@@ -173,7 +173,7 @@ function zmienTab(n) {
 ```
 
 
-### Znaczenie posiadanych systemów i zasobów dla organizacji
+## Znaczenie posiadanych systemów i zasobów dla organizacji
 
 W ramach określenia znaczenia systemów informatycznych dla działalności organizacji przyjęto następującą skalę zależności od technologii IT:
 
@@ -279,12 +279,12 @@ Na podstawie powyższej klasyfikacji można wskazać zasoby o szczególnym znacz
 Zasoby te powinny podlegać szczególnej ochronie ze względu na ich znaczenie dla ciągłości działania organizacji, poufności informacji klientów oraz prawidłowej realizacji usług serwisowych.
 :::
 
-### Analiza zagrożeń
+## Analiza zagrożeń
 Na podstawie powyższych systemów i zasobów posiadanych przez organizację oraz
 na podstawie hierarchii organizacji określić można zagrożenia, ich źródła, potencjalne
 techniki ataku na organizację, słabe punkty oraz poziomy ryzyka akceptowalnego.
 
-### Wybrane źródła zagrożeń
+## Wybrane źródła zagrożeń
 * **Cyberprzestępcy** – osoby lub grupy działające w celu osiągnięcia korzyści finansowych, np. poprzez kradzież danych klientów, wymuszanie okupu za pomocą ransomware lub uzyskanie nieautoryzowanego dostępu do systemów organizacji.
 * **Zorganizowane grupy cyberprzestępcze** – podmioty mogące prowadzić bardziej zaawansowane działania ukierunkowane na kradzież informacji biznesowych, danych klientów lub zakłócenie działalności organizacji.
 * **Zagrożenia wewnętrzne** – pracownicy lub współpracownicy, którzy świadomie lub nieumyślnie mogą doprowadzić do naruszenia bezpieczeństwa, np. poprzez ujawnienie poufnych informacji, błędną konfigurację systemów lub niewłaściwe zarządzanie dostępami.
@@ -295,7 +295,7 @@ techniki ataku na organizację, słabe punkty oraz poziomy ryzyka akceptowalnego
 * **Script kiddies** – osoby wykorzystujące ogólnodostępne narzędzia i gotowe rozwiązania do podejmowania prób ataków, często bez pełnego zrozumienia ich działania.
 * **Zdarzenia losowe i awarie techniczne** – awarie sprzętu, przerwy w dostawie energii, uszkodzenia infrastruktury lub zdarzenia fizyczne mogące doprowadzić do niedostępności systemów.
 
-### Wybrane techniki ataku
+## Wybrane techniki ataku
 * **Ataki związane ze złośliwym oprogramowaniem** – infekowanie komputerów pracowników, serwerów lub urządzeń wykorzystywanych podczas diagnostyki sprzętu klientów.
 * **Ransomware** – próby zaszyfrowania danych organizacji i wymuszenia okupu za ich odzyskanie.
 * **Phishing i socjotechnika** – nakłanianie pracowników do ujawnienia danych uwierzytelniających, otwierania złośliwych załączników lub wykonywania nieautoryzowanych działań.
@@ -309,7 +309,7 @@ techniki ataku na organizację, słabe punkty oraz poziomy ryzyka akceptowalnego
 * **Ataki wykorzystujące zaufanie do urządzeń klientów** – wprowadzenie złośliwych plików lub oprogramowania do środowiska serwisowego za pośrednictwem urządzeń przekazywanych do naprawy.
   
 
-### Wybrane, potencjalne, słabe punkty
+## Wybrane, potencjalne, słabe punkty
 
 
 **Potencjalne słabości infrastrukturalne i techniczne**
@@ -340,7 +340,7 @@ techniki ataku na organizację, słabe punkty oraz poziomy ryzyka akceptowalnego
 Zidentyfikowane słabe punkty wskazują, że szczególnej uwagi wymagają zabezpieczenia centralnych zasobów informatycznych, odpowiednia izolacja urządzeń klientów wykorzystywanych w procesie serwisowym oraz zapewnienie spójnych standardów bezpieczeństwa we wszystkich oddziałach organizacji.
 :::
 
-### Poziomy akceptowalnego ryzyka
+## Poziomy akceptowalnego ryzyka
 W ramach organizacji przyjęto przykładowe poziomy akceptowalnego ryzyka, uwzględniające znaczenie poszczególnych zasobów oraz potencjalne konsekwencje wystąpienia incydentów bezpieczeństwa.
 
 Wyróżniono następujące poziomy akceptacji:
@@ -369,7 +369,7 @@ Akceptacja czasowej niedostępności pojedynczego oddziału nie oznacza akceptac
 Wszystkie powyższe poziomy stanowią założenia projektowe i powinny podlegać okresowej weryfikacji przez osoby odpowiedzialne za bezpieczeństwo organizacji.
 :::
 
-#### Rejestr ryzyka
+## Rejestr ryzyka
 
 ```{=html}
 <div class="risk-dashboard">
@@ -382,6 +382,7 @@ Wszystkie powyższe poziomy stanowią założenia projektowe i powinny podlegać
     <h3>Tabela ryzyka</h3>
     <div id="selected-info">Wybierz ryzyko z listy.</div>
     <div id="risk-matrix"></div>
+  
     <div class="risk-legend">
       <span class="low">Niskie ryzyko</span>
       <span class="medium">Średnie ryzyko</span>
@@ -390,26 +391,9 @@ Wszystkie powyższe poziomy stanowią założenia projektowe i powinny podlegać
     </div>
   </div>
 </div>
+<div id="risk-details">
+  Wybierz ryzyko z listy, aby zobaczyć jego szczegóły.
+</div>
 
 <script src="tools/riskRegister.js"></script>
 ```
-
-
-
-
-
-## Warstwa organizacji {#wos}
-
-
-
-
-## Warstwa ludzka{#wl}
-
-:::{.callout}
-
-Centrum Operacji Bezpieczeństwa (SOC) jest tworzony poprzez skuteczną współpracę
-działu bezpieczeństwa oraz działu IT. Model bazuje na pracy wewnętrznego SOC
-wspieranym poprzez Virtual SOC (In-house SOC + vSOC), z powodu organizacji
-firmy, jej rozproszenia i skupienia głównej centrali w Poznaniu.
-:::
-## Warstwa technologiczna{wt}

@@ -1,0 +1,107 @@
+---
+number-sections: false
+---
+# Warstwa ludzka
+Centrum Operacji Bezpieczeństwa (SOC) jest tworzony poprzez skuteczną współpracę
+działu bezpieczeństwa oraz działu IT. Model bazuje na pracy wewnętrznego SOC
+wspieranym poprzez Virtual SOC (In-house SOC + vSOC), z powodu organizacji
+firmy, jej rozproszenia i skupienia głównej centrali w Poznaniu.
+
+Do wyznaczenia hierarchii używamy modelu opartego na zależnych od siebie
+poziomach (tierach), jak i również swobodnie działających specjalistów, których
+umiejętności wkraczają w różne stopnie incydentów.
+
+## Model pracy
+W głównym obiekcie w Poznaniu znajdują się najważniejsze i jednocześnie
+najbardziej podatne na atak elementy infrastruktury logicznej całej firmy. Serwery,
+czy bazy danych podlegają ścisłej ochronie, a skompromitowanie tych komponentów
+doprowadziłoby do dużych strat. 
+
+Z tego powodu w Poznaniu funkcjonuje sztywny, hierarchiczny model In-house SOC,
+w którym każdy pracownik ma ściśle wyznaczone zadanie w zależności od warstwy do
+której należy. Chociaż pracownicy oczywiście ze sobą kooperują, to na ogół trzymają
+się swoich kompetencji i szkolą się w ramach swoich uprawnień (problem, który
+przekracza predyspozycje danej osoby, zostaje przekazany dalej). Istnieje również
+zespół vSOC w Poznaniu (główny obiekt nie polega jedynie na In-house SOC),
+składający się z działu informatycznego, który na co dzień nie zajmuje się
+bezpośrednio ochroną firmy, a jedynie wdrażaniem zmian i pomocy głównemu
+działowi bezpieczeństwa.
+
+W innych obiektach położonych w całej Polsce wygląda to inaczej. Specjaliści ci pełnią
+podobną rolę co vSOC w Poznaniu, jednocześnie podlegając pod dział
+bezpieczeństwa. Na co dzień pracują jako informatycy, zajmując się komputerami
+dostarczonymi przez klientów, a jednocześnie prowadzą czynności zapobiegawcze i
+reagują podczas możliwego zagrożenia bezpieczeństwa bezpośrednio na miejscu, lub
+kontaktując się z odziałem w Poznaniu.
+
+```{=html}
+<div class="quarto-figure quarto-figure-center">
+  <figure class="figure">
+    <!-- Obrazek widoczny w trybie jasnym -->
+    <img src="images/inhouseSoc.jpg" class="img-fluid figure-img light-content" alt="Zasoby organizacji" style="width: 100%;">
+    
+    <!-- Obrazek widoczny w trybie ciemnym -->
+    <img src="images/inhouseSoc.jpg" class="img-fluid figure-img dark-content" alt="Zasoby organizacji" style="width: 100%;">
+    
+    <figcaption class="figure-caption">Rysunek: Workflow SOC</figcaption>
+  </figure>
+</div>
+```
+
+## Skład osobowy i kompetencje
+
+**SOC wewnętrzne**
+
+* **SOC Manager** – Zarządza pracą zespołu, nadzoruje budżet oraz na bieżąco wskaźnik efektywności i bezpieczeństwa. Koordynuje obsługę incydentów oraz wdraża nowe procedury.
+* **Analitycy SOC (Tier pierwszy)** – Jest to pierwsza linia ochrony. Monitorują i sprawdzają alerty poprzez SIEM\*, EDR\*. Wstępnie weryfikują problem i odrzucają fałszywe sygnały.
+* **Analitycy SOC (Tier drugi)** – Przejmują potwierdzone incydenty, prowadzą całą procedurę analizy przyczyny (np. sprawdzają ścieżkę możliwej infekcji komputerów, weryfikując, które hosty mogą być zagrożone, jednocześnie izolując inne zasoby przed możliwym rozprzestrzenieniem).
+* **Analitycy SOC (Tier trzeci)** – Najbardziej doświadczeni pracownicy. Obsługują głównie zaawansowane i niestandardowe ataki (na przykład ataki na DMZ). Poszukują ukrytych zagrożeń (*threat hunting*) oraz tworzą narzędzia detekcji dla 1 i 2 tieru.
+
+<span style="font-size: 1.3em;">**vSOC (wirtualny SOC)**</span>
+
+<span style="font-size: 1.1em;">**vSOC w Poznaniu**</span>
+
+* **Administratorzy sieci** – Odpowiadają za wdrażanie zmian sieciowych na zlecenie SOC. Zarządzają również zaporami i utrzymują separacje VLAN i VPN.
+* **Administratorzy baz danych** – Na wniosek SOC wdrażają poprawki do baz, przekazują anomalie danych, czy też zauważone zagrożenia. Panują nad strukturą i ciągłością działania bazy.
+* **Administratorzy chmur** – Zarządzają chmurą firmową (np. przekazywanie dokumentów, czy informacji). Na wniosek SOC przywracają dane, blokują konta oraz badają całokształt bezpieczeństwa chmury.
+* **Analityk złośliwego oprogramowania** – Zostaje włączany podczas wykrycia nieznanego, czy też zaawansowanego zagrożenia (np. wykrycie nietypowego wirusa klienta, któremu udało przedostać się do firmy). Współpracuje z SOC poprzez dogłębną analizę wrogiego kodu, stosując takie instrumenty, jak inżynieria wsteczna.
+* **Analityk wywiadu zagrożeń** – Zbiera informacje o zewnętrznych zagrożeniach, kampaniach phishingowych, czy też odkrytych podatnościach używanych w firmie programów. Po zebraniu raportu, dostarcza go do zespołu SOC.
+
+<span style="font-size: 1.1em;">**vSOC w innych miastach**</span>
+
+* **Lokalni koordynatorzy bezpieczeństwa** – Na co dzień pracują jako technicy serwisowi, a w sytuacjach kryzysowych podlegają operacyjnie pod SOC w Poznaniu. Odpowiadają za fizyczną izolację zainfekowanego sprzętu (np. wypięcie komputera klienta z sieci).
+
+## Metryki efektywności oraz programy szkoleniowe
+Jako główne metryki efektywności, firma używa:
+
+* MTTD – Mean Time to Detect to średni czas wykrycia alertu przez Tier 1.
+Sprawdza istotną prędkość działania na zagrożenia.
+
+* MTTR – Mean Time to Respond sprawdza prawdziwą miarę poradzenia sobie
+z zagrożeniem. Bada ile trwa kompletna neutralizacja problemu od jego
+wykrycia. Pozwala sprawdzić czas ewentualnej malfunkcji chmury, czy bazy
+danych.
+
+* Odsetek fałszywych alarmów - False Positive Rate pozwala ocenić jakość reguł
+stworzonych przez Tier 3. Jest to procent alertów odrzuconych w Tierze 1,
+które zostały uznane za błędne lub niegroźne.
+
+:::{.callout}
+Szkolenia są dopasowane do poziomu analityka – dla Tier 1 podstawy bezpieczeństwa
+i analizy (CompTIA Security+, Blue Team Level 1), a dla Tier 2 i 3 zaawansowane
+reagowanie na incydenty i threat hunting (CySA+, GCIH).
+:::
+
+Dla vSOC z innych miast przewidziane są praktyczne warsztaty z rozpoznawania
+infekcji oraz procedur zachowawczych, ale i również reakcji na potencjalne zagrożenie
+(na przykład odizolowanie od sieci, czy też sporządzenie raportu dla SOC w
+Poznaniu).
+
+Zarówno dla vSOC, jak i in-house SOC, zespoły przećwiczają konkretne scenariusze z
+analizy ryzyka (np. „Zainfekowany komputer klienta w oddziale próbuje zaszyfrować
+bazę danych w centrali”), sprawdzając procedury komunikacji i czas reakcji.
+
+Szkolenia obowiązkowe – każdy nowy i obecny pracownik przechodzi szkolenie z
+ochrony danych klientów (RODO), bezpiecznej pracy w chmurze, zarządzania
+hasłami oraz rozpoznawania podstawowych ataków socjotechnicznych.
+

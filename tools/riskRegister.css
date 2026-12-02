@@ -65,10 +65,10 @@
   font-size: 12px;
 }
 
-.low { background: #86c98a; }
-.medium { background: #f5df72; }
-.high { background: #f5a65b; }
-.critical { background: #e66b6b; }
+.niski { background: #86c98a; }
+.średni { background: #f5df72; }
+.wysoki { background: #f5a65b; }
+.krytyczny { background: #e66b6b; }
 
 .matrix-cell.selected {
   outline: 4px solid #174ea6;
