@@ -81,6 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="tools/techTable.css">
+<link rel="stylesheet" href="tools/actionFlow.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -340,8 +342,20 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#narzędzia-wspierające-soc" id="toc-narzędzia-wspierające-soc" class="nav-link active" data-scroll-target="#narzędzia-wspierające-soc">Narzędzia wspierające SOC</a>
+  <ul class="collapse">
+  <li><a href="#przepływ-zdarzeń" id="toc-przepływ-zdarzeń" class="nav-link" data-scroll-target="#przepływ-zdarzeń">Przepływ zdarzeń</a></li>
+  </ul></li>
+  <li><a href="#zabezpieczenia-infrastruktury-i-systemów" id="toc-zabezpieczenia-infrastruktury-i-systemów" class="nav-link" data-scroll-target="#zabezpieczenia-infrastruktury-i-systemów">Zabezpieczenia infrastruktury i systemów</a></li>
+  <li><a href="#powiązanie-zabezpieczeń-z-zagrożeniami" id="toc-powiązanie-zabezpieczeń-z-zagrożeniami" class="nav-link" data-scroll-target="#powiązanie-zabezpieczeń-z-zagrożeniami">Powiązanie zabezpieczeń z zagrożeniami</a></li>
+  <li><a href="#priorytety-koncepcyjne" id="toc-priorytety-koncepcyjne" class="nav-link" data-scroll-target="#priorytety-koncepcyjne">Priorytety koncepcyjne</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -366,8 +380,189 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Warstwa technologii obejmuje narzędzia wspierające pracę SOC oraz zabezpieczenia infrastruktury organizacji. Koncepcja uwzględnia centralę w Poznaniu, połączenia z oddziałami, systemy ERP/CRM, centralne bazy danych, pocztę, przestrzeń chmurową, usługi publiczne oraz urządzenia klientów trafiające do serwisu.</p>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Koncepcja ta opisuje wymagane funkcje zabezpieczeń bez wskazywania konkretnych produktów. Najwyższy priorytet mają poufność danych klientów, integralność historii napraw oraz bezpieczna diagnostyka sprzętu klientów.</p>
+</div>
+</div>
+</div>
+<section id="narzędzia-wspierające-soc" class="level2">
+<h2 class="anchored" data-anchor-id="narzędzia-wspierające-soc">Narzędzia wspierające SOC</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Obszar</th>
+<th data-quarto-table-cell-role="th">Rola w organizacji</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Centralne gromadzenie logów</strong></td>
+<td>Zbieranie zdarzeń z serwerów, stacji roboczych, ERP/CRM, baz danych, poczty, sieci, chmury i narzędzi ochronnych. Dostęp do logów powinien być kontrolowany, a ich integralność chroniona.</td>
+</tr>
+<tr class="even">
+<td><strong>SIEM</strong></td>
+<td>Korelowanie zdarzeń z centrali, oddziałów i usług publicznych, wykrywanie podejrzanych wzorców i przekazywanie alertów analitykom SOC. Przykłady: nietypowe logowanie, seria błędnych prób uwierzytelnienia, złośliwe oprogramowanie na stanowisku serwisowym lub nietypowy dostęp do bazy klientów.</td>
+</tr>
+<tr class="odd">
+<td><strong>XDR</strong></td>
+<td>Łączenie telemetrii z urządzeń końcowych, poczty, sieci i tożsamości, aby zapewnić SOC szerszy kontekst incydentu oraz ułatwić izolowanie zagrożonych urządzeń.</td>
+</tr>
+<tr class="even">
+<td><strong>SOAR</strong></td>
+<td>Automatyzowanie powtarzalnych czynności: wzbogacania alertów, tworzenia zgłoszeń i przygotowania raportów. Działania mogące przerwać pracę oddziału lub zablokować konto powinny wymagać zatwierdzenia.</td>
+</tr>
+<tr class="odd">
+<td><strong>Zarządzanie podatnościami</strong></td>
+<td>Cykliczne wykrywanie i priorytetyzowanie podatności na serwerach, urządzeniach końcowych, sprzęcie sieciowym i usługach publicznych, a następnie śledzenie ich usuwania.</td>
+</tr>
+</tbody>
+</table>
+<section id="przepływ-zdarzeń" class="level3">
+<h3 class="anchored" data-anchor-id="przepływ-zdarzeń">Przepływ zdarzeń</h3>
+<div class="flow" aria-label="Przepływ telemetryczny od źródeł przez centralne logi, analizę i SOC do reakcji.">
+  <article class="flow-col">
+    <h4 class="anchored">Źródła zdarzeń</h4>
+    <div class="flow-block">
+      <strong>Centrala i 18 oddziałów</strong><br>
+      <small>VPN, zapory, serwery</small>
+    </div>
+    <div class="flow-block">
+      <strong>Systemy biznesowe</strong><br>
+      <small>ERP/CRM, bazy, poczta</small>
+    </div>
+    <div class="flow-block">
+      <strong>Chmura, usługi publiczne i urządzenia końcowe</strong><br>
+      <small>w tym stanowiska serwisowe</small>
+    </div>
+  </article>
+
+  <article class="flow-col">
+    <h4 class="anchored">Zbieranie i detekcja</h4>
+    <div class="flow-block">
+      <strong>Centralne logi</strong><br>
+      <small>kontrola dostępu i integralności</small>
+    </div>
+    <div class="flow-split">
+      <div class="flow-block">
+        <b>SIEM</b><br>
+        <small>korelacja zdarzeń</small>
+      </div>
+      <div class="flow-block">
+        <b>XDR</b><br>
+        <small>telemetria endpointów, poczty, tożsamości i sieci</small>
+      </div>
+    </div>
+    <div class="flow-block">
+      <strong>Analityk SOC</strong><br>
+      <small>weryfikuje alert i ustala priorytet</small>
+    </div>
+  </article>
+
+  <article class="flow-col">
+    <h4 class="anchored">Reakcja</h4>
+    <div class="flow-block">
+      <strong>SOAR</strong><br>
+      <small>playbooki dla powtarzalnych działań</small>
+    </div>
+    <div class="flow-block">
+      <strong>Zatwierdzenie przez uprawnioną osobę</strong><br>
+      <small>dla działań o większym wpływie</small>
+    </div>
+    <div class="flow-block">
+      <strong>Izolacja urządzenia, blokada wskaźnika lub zgłoszenie</strong><br>
+      <small>nowe zdarzenia wracają do monitoringu</small>
+    </div>
+  </article>
+</div>
+<p><strong>Informacja zwrotna</strong>: wykonane działania są rejestrowane, a nowe zdarzenia ponownie trafiają do monitoringu.</p>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Osobny proces: inwentaryzacja i cykliczne skanowanie podatności → priorytetyzacja oraz przypisanie odpowiedzialnych osób → poprawka i weryfikacja.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="zabezpieczenia-infrastruktury-i-systemów" class="level2">
+<h2 class="anchored" data-anchor-id="zabezpieczenia-infrastruktury-i-systemów">Zabezpieczenia infrastruktury i systemów</h2>
+<h3 class="anchored">Sieć</h3><ul><li>Oddzielić sieć centrali, oddziałów, serwerów, urządzeń pracowników, gości oraz stanowisk diagnostycznych.</li><li>Zabezpieczyć połączenia oddziałów z centralą szyfrowanymi tunelami VPN i monitorować ich dostępność.</li><li>Stosować zapory sieciowe oraz, w miarę możliwości, systemy wykrywania i blokowania włamań.</li><li>Umieścić stronę, forum i portal partnerów w wydzielonej strefie, oddzielonej od systemów wewnętrznych.</li><li>Zapewnić możliwość odizolowania pojedynczego oddziału lub urządzenia po wykryciu incydentu.</li></ul><h3 class="anchored">Serwery i urządzenia końcowe</h3><ul><li>Stosować ochronę przed złośliwym oprogramowaniem oraz zapory na serwerach i komputerach pracowników.</li><li>Szyfrować dyski laptopów i innych urządzeń przenośnych.</li><li>Ograniczać uprawnienia do zakresu obowiązków i silnie uwierzytelniać dostęp do systemów krytycznych.</li><li>Prowadzić ewidencję urządzeń i aktualizacji oraz regularnie usuwać wykryte podatności.</li><li>Do diagnostyki sprzętu klientów używać wydzielonych stanowisk lub sieci. Traktować podłączane urządzenia jako niezaufane i nie dopuszczać ich bezpośrednio do sieci firmowej ani centralnych baz.</li></ul><h3 class="anchored">Dane i aplikacje</h3><ul><li>Ograniczyć dostęp do danych klientów i historii serwisowej do upoważnionych osób; rejestrować dostęp i zmiany.</li><li>Szyfrować istotne dane podczas przesyłania i przechowywania.</li><li>Chronić stronę i portal partnerów zaporą aplikacyjną WAF, aktualizować je i regularnie sprawdzać pod kątem podatności.</li><li>Rozważyć mechanizmy DLP pomagające wykrywać lub ograniczać nieuprawnione udostępnianie danych klientów i dokumentów organizacji.</li></ul><h3 class="anchored">Kopie zapasowe i ciągłość działania</h3><ul><li>Regularnie kopiować ERP/CRM, bazy danych, historię serwisową i kluczowe dokumenty.</li><li>Oddzielić kopie od codziennej sieci użytkowników i ograniczyć możliwość ich modyfikacji lub usunięcia.</li><li>Okresowo sprawdzać odtwarzanie danych oraz opisać kolejność przywracania usług po awarii lub ataku.</li></ul></section>
+
+<section id="powiązanie-zabezpieczeń-z-zagrożeniami" class="level2">
+<h2 class="anchored" data-anchor-id="powiązanie-zabezpieczeń-z-zagrożeniami">Powiązanie zabezpieczeń z zagrożeniami</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Zagrożenie</th>
+<th data-quarto-table-cell-role="th">Proponowana odpowiedź technologiczna</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ransomware</strong></td>
+<td>Ochrona stacji i serwerów, segmentacja, monitoring SIEM/XDR i odseparowane kopie zapasowe.</td>
+</tr>
+<tr class="even">
+<td><strong>Złośliwe oprogramowanie na sprzęcie klienta</strong></td>
+<td>Wydzielone stanowiska i sieć diagnostyczna, kontrola podłączanych urządzeń i możliwość ich izolacji.</td>
+</tr>
+<tr class="odd">
+<td><strong>Phishing i kradzież poświadczeń</strong></td>
+<td>Silne uwierzytelnianie, monitoring logowań, ochrona poczty i alerty o nietypowym dostępie.</td>
+</tr>
+<tr class="even">
+<td><strong>Atak na stronę lub portal partnerów</strong></td>
+<td>WAF, wydzielenie strefy publicznej, aktualizacje i regularne skanowanie podatności.</td>
+</tr>
+<tr class="odd">
+<td><strong>Rozprzestrzenienie incydentu między oddziałem a centralą</strong></td>
+<td>Segmentacja, szyfrowane połączenia, centralny monitoring i możliwość odłączenia pojedynczego oddziału.</td>
+</tr>
+<tr class="even">
+<td><strong>Awaria lub utrata danych</strong></td>
+<td>Kopie zapasowe, testy odtwarzania i plan przywracania najważniejszych usług.</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="priorytety-koncepcyjne" class="level2">
+<h2 class="anchored" data-anchor-id="priorytety-koncepcyjne">Priorytety koncepcyjne</h2>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Proponowana kolejność: najpierw ochrona i kopie baz danych, ERP/CRM oraz stanowisk diagnostycznych; następnie segmentacja oddziałów i centralne zbieranie logów; później rozwój SIEM/XDR, automatyzacji SOC i zabezpieczeń usług publicznych. To kolejność koncepcyjna, nie gotowa specyfikacja wdrożenia.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Materiał koncepcyjny do dalszego opracowania. Docelowy zakres i kolejność wdrożeń powinny wynikać z zatwierdzonej analizy ryzyka.</p>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

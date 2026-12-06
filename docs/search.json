@@ -277,5 +277,71 @@
       "Koncepcja SOC",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Warstwa ludzka</span>"
     ]
+  },
+  {
+    "objectID": "tech.html",
+    "href": "tech.html",
+    "title": "Warstwa technologii",
+    "section": "",
+    "text": "Narzędzia wspierające SOC\nWarstwa technologii obejmuje narzędzia wspierające pracę SOC oraz zabezpieczenia infrastruktury organizacji. Koncepcja uwzględnia centralę w Poznaniu, połączenia z oddziałami, systemy ERP/CRM, centralne bazy danych, pocztę, przestrzeń chmurową, usługi publiczne oraz urządzenia klientów trafiające do serwisu.",
+    "crumbs": [
+      "Koncepcja SOC",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Warstwa technologii</span>"
+    ]
+  },
+  {
+    "objectID": "tech.html#narzędzia-wspierające-soc",
+    "href": "tech.html#narzędzia-wspierające-soc",
+    "title": "Warstwa technologii",
+    "section": "",
+    "text": "Obszar\nRola w organizacji\n\n\n\n\nCentralne gromadzenie logów\nZbieranie zdarzeń z serwerów, stacji roboczych, ERP/CRM, baz danych, poczty, sieci, chmury i narzędzi ochronnych. Dostęp do logów powinien być kontrolowany, a ich integralność chroniona.\n\n\nSIEM\nKorelowanie zdarzeń z centrali, oddziałów i usług publicznych, wykrywanie podejrzanych wzorców i przekazywanie alertów analitykom SOC. Przykłady: nietypowe logowanie, seria błędnych prób uwierzytelnienia, złośliwe oprogramowanie na stanowisku serwisowym lub nietypowy dostęp do bazy klientów.\n\n\nXDR\nŁączenie telemetrii z urządzeń końcowych, poczty, sieci i tożsamości, aby zapewnić SOC szerszy kontekst incydentu oraz ułatwić izolowanie zagrożonych urządzeń.\n\n\nSOAR\nAutomatyzowanie powtarzalnych czynności: wzbogacania alertów, tworzenia zgłoszeń i przygotowania raportów. Działania mogące przerwać pracę oddziału lub zablokować konto powinny wymagać zatwierdzenia.\n\n\nZarządzanie podatnościami\nCykliczne wykrywanie i priorytetyzowanie podatności na serwerach, urządzeniach końcowych, sprzęcie sieciowym i usługach publicznych, a następnie śledzenie ich usuwania.\n\n\n\n\nPrzepływ zdarzeń\n\n  \n    Źródła zdarzeń\n    \n      Centrala i 18 oddziałów\n      VPN, zapory, serwery\n    \n    \n      Systemy biznesowe\n      ERP/CRM, bazy, poczta\n    \n    \n      Chmura, usługi publiczne i urządzenia końcowe\n      w tym stanowiska serwisowe\n    \n  \n\n  \n    Zbieranie i detekcja\n    \n      Centralne logi\n      kontrola dostępu i integralności\n    \n    \n      \n        SIEM\n        korelacja zdarzeń\n      \n      \n        XDR\n        telemetria endpointów, poczty, tożsamości i sieci\n      \n    \n    \n      Analityk SOC\n      weryfikuje alert i ustala priorytet\n    \n  \n\n  \n    Reakcja\n    \n      SOAR\n      playbooki dla powtarzalnych działań\n    \n    \n      Zatwierdzenie przez uprawnioną osobę\n      dla działań o większym wpływie\n    \n    \n      Izolacja urządzenia, blokada wskaźnika lub zgłoszenie\n      nowe zdarzenia wracają do monitoringu\n    \n  \n\nInformacja zwrotna: wykonane działania są rejestrowane, a nowe zdarzenia ponownie trafiają do monitoringu.\n\n\n\n\n\n\nOsobny proces: inwentaryzacja i cykliczne skanowanie podatności → priorytetyzacja oraz przypisanie odpowiedzialnych osób → poprawka i weryfikacja.",
+    "crumbs": [
+      "Koncepcja SOC",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Warstwa technologii</span>"
+    ]
+  },
+  {
+    "objectID": "tech.html#zabezpieczenia-infrastruktury-i-systemów",
+    "href": "tech.html#zabezpieczenia-infrastruktury-i-systemów",
+    "title": "Warstwa technologii",
+    "section": "Zabezpieczenia infrastruktury i systemów",
+    "text": "Zabezpieczenia infrastruktury i systemów\nSiećOddzielić sieć centrali, oddziałów, serwerów, urządzeń pracowników, gości oraz stanowisk diagnostycznych.Zabezpieczyć połączenia oddziałów z centralą szyfrowanymi tunelami VPN i monitorować ich dostępność.Stosować zapory sieciowe oraz, w miarę możliwości, systemy wykrywania i blokowania włamań.Umieścić stronę, forum i portal partnerów w wydzielonej strefie, oddzielonej od systemów wewnętrznych.Zapewnić możliwość odizolowania pojedynczego oddziału lub urządzenia po wykryciu incydentu.Serwery i urządzenia końcoweStosować ochronę przed złośliwym oprogramowaniem oraz zapory na serwerach i komputerach pracowników.Szyfrować dyski laptopów i innych urządzeń przenośnych.Ograniczać uprawnienia do zakresu obowiązków i silnie uwierzytelniać dostęp do systemów krytycznych.Prowadzić ewidencję urządzeń i aktualizacji oraz regularnie usuwać wykryte podatności.Do diagnostyki sprzętu klientów używać wydzielonych stanowisk lub sieci. Traktować podłączane urządzenia jako niezaufane i nie dopuszczać ich bezpośrednio do sieci firmowej ani centralnych baz.Dane i aplikacjeOgraniczyć dostęp do danych klientów i historii serwisowej do upoważnionych osób; rejestrować dostęp i zmiany.Szyfrować istotne dane podczas przesyłania i przechowywania.Chronić stronę i portal partnerów zaporą aplikacyjną WAF, aktualizować je i regularnie sprawdzać pod kątem podatności.Rozważyć mechanizmy DLP pomagające wykrywać lub ograniczać nieuprawnione udostępnianie danych klientów i dokumentów organizacji.Kopie zapasowe i ciągłość działaniaRegularnie kopiować ERP/CRM, bazy danych, historię serwisową i kluczowe dokumenty.Oddzielić kopie od codziennej sieci użytkowników i ograniczyć możliwość ich modyfikacji lub usunięcia.Okresowo sprawdzać odtwarzanie danych oraz opisać kolejność przywracania usług po awarii lub ataku.",
+    "crumbs": [
+      "Koncepcja SOC",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Warstwa technologii</span>"
+    ]
+  },
+  {
+    "objectID": "tech.html#powiązanie-zabezpieczeń-z-zagrożeniami",
+    "href": "tech.html#powiązanie-zabezpieczeń-z-zagrożeniami",
+    "title": "Warstwa technologii",
+    "section": "Powiązanie zabezpieczeń z zagrożeniami",
+    "text": "Powiązanie zabezpieczeń z zagrożeniami\n\n\n\nZagrożenie\nProponowana odpowiedź technologiczna\n\n\n\n\nRansomware\nOchrona stacji i serwerów, segmentacja, monitoring SIEM/XDR i odseparowane kopie zapasowe.\n\n\nZłośliwe oprogramowanie na sprzęcie klienta\nWydzielone stanowiska i sieć diagnostyczna, kontrola podłączanych urządzeń i możliwość ich izolacji.\n\n\nPhishing i kradzież poświadczeń\nSilne uwierzytelnianie, monitoring logowań, ochrona poczty i alerty o nietypowym dostępie.\n\n\nAtak na stronę lub portal partnerów\nWAF, wydzielenie strefy publicznej, aktualizacje i regularne skanowanie podatności.\n\n\nRozprzestrzenienie incydentu między oddziałem a centralą\nSegmentacja, szyfrowane połączenia, centralny monitoring i możliwość odłączenia pojedynczego oddziału.\n\n\nAwaria lub utrata danych\nKopie zapasowe, testy odtwarzania i plan przywracania najważniejszych usług.",
+    "crumbs": [
+      "Koncepcja SOC",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Warstwa technologii</span>"
+    ]
+  },
+  {
+    "objectID": "tech.html#priorytety-koncepcyjne",
+    "href": "tech.html#priorytety-koncepcyjne",
+    "title": "Warstwa technologii",
+    "section": "Priorytety koncepcyjne",
+    "text": "Priorytety koncepcyjne\n\n\n\n\n\n\nProponowana kolejność: najpierw ochrona i kopie baz danych, ERP/CRM oraz stanowisk diagnostycznych; następnie segmentacja oddziałów i centralne zbieranie logów; później rozwój SIEM/XDR, automatyzacji SOC i zabezpieczeń usług publicznych. To kolejność koncepcyjna, nie gotowa specyfikacja wdrożenia.\n\n\n\n\n\n\n\n\n\nWarning\n\n\n\nMateriał koncepcyjny do dalszego opracowania. Docelowy zakres i kolejność wdrożeń powinny wynikać z zatwierdzonej analizy ryzyka.",
+    "crumbs": [
+      "Koncepcja SOC",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Warstwa technologii</span>"
+    ]
+  },
+  {
+    "objectID": "tech.html#powiązanie-zabezpieczeń-z-zagrożeniamia",
+    "href": "tech.html#powiązanie-zabezpieczeń-z-zagrożeniamia",
+    "title": "Warstwa technologii",
+    "section": "Powiązanie zabezpieczeń z zagrożeniamia",
+    "text": "Powiązanie zabezpieczeń z zagrożeniamia\n\n\n\nZagrożenie\nProponowana odpowiedź technologiczna\n\n\n\n\nRansomware\nOchrona stacji i serwerów, segmentacja, monitoring SIEM/XDR i odseparowane kopie zapasowe.\n\n\nZłośliwe oprogramowanie na sprzęcie klienta\nWydzielone stanowiska i sieć diagnostyczna, kontrola podłączanych urządzeń i możliwość ich izolacji.\n\n\nPhishing i kradzież poświadczeń\nSilne uwierzytelnianie, monitoring logowań, ochrona poczty i alerty o nietypowym dostępie.\n\n\nAtak na stronę lub portal partnerów\nWAF, wydzielenie strefy publicznej, aktualizacje i regularne skanowanie podatności.\n\n\nRozprzestrzenienie incydentu między oddziałem a centralą\nSegmentacja, szyfrowane połączenia, centralny monitoring i możliwość odłączenia pojedynczego oddziału.\n\n\nAwaria lub utrata danych\nKopie zapasowe, testy odtwarzania i plan przywracania najważniejszych usług.",
+    "crumbs": [
+      "Koncepcja SOC",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Warstwa technologii</span>"
+    ]
   }
 ]

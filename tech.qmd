@@ -1,4 +1,101 @@
 ---
 number-sections: false
+format:
+  html:
+    css: [tools/techTable.css, tools/actionFlow.css]
 ---
 # Warstwa technologii
+Warstwa technologii obejmuje narzędzia wspierające pracę SOC oraz zabezpieczenia infrastruktury organizacji. Koncepcja uwzględnia centralę w Poznaniu, połączenia z oddziałami, systemy ERP/CRM, centralne bazy danych, pocztę, przestrzeń chmurową, usługi publiczne oraz urządzenia klientów trafiające do serwisu.
+
+:::{.callout}
+Koncepcja ta opisuje wymagane funkcje zabezpieczeń bez wskazywania konkretnych produktów. Najwyższy priorytet mają poufność danych klientów, integralność historii napraw oraz bezpieczna diagnostyka sprzętu klientów.
+:::
+
+## Narzędzia wspierające SOC
+```{=html}
+<table><thead><tr><th>Obszar</th><th>Rola w organizacji</th></tr></thead><tbody><tr><td><strong>Centralne gromadzenie logów</strong></td><td>Zbieranie zdarzeń z serwerów, stacji roboczych, ERP/CRM, baz danych, poczty, sieci, chmury i narzędzi ochronnych. Dostęp do logów powinien być kontrolowany, a ich integralność chroniona.</td></tr><tr><td><strong>SIEM</strong></td><td>Korelowanie zdarzeń z centrali, oddziałów i usług publicznych, wykrywanie podejrzanych wzorców i przekazywanie alertów analitykom SOC. Przykłady: nietypowe logowanie, seria błędnych prób uwierzytelnienia, złośliwe oprogramowanie na stanowisku serwisowym lub nietypowy dostęp do bazy klientów.</td></tr><tr><td><strong>XDR</strong></td><td>Łączenie telemetrii z urządzeń końcowych, poczty, sieci i tożsamości, aby zapewnić SOC szerszy kontekst incydentu oraz ułatwić izolowanie zagrożonych urządzeń.</td></tr><tr><td><strong>SOAR</strong></td><td>Automatyzowanie powtarzalnych czynności: wzbogacania alertów, tworzenia zgłoszeń i przygotowania raportów. Działania mogące przerwać pracę oddziału lub zablokować konto powinny wymagać zatwierdzenia.</td></tr><tr><td><strong>Zarządzanie podatnościami</strong></td><td>Cykliczne wykrywanie i priorytetyzowanie podatności na serwerach, urządzeniach końcowych, sprzęcie sieciowym i usługach publicznych, a następnie śledzenie ich usuwania.</td></tr></tbody></table>
+```
+
+### Przepływ zdarzeń
+
+```{=html}
+<div class="flow" aria-label="Przepływ telemetryczny od źródeł przez centralne logi, analizę i SOC do reakcji.">
+  <article class="flow-col">
+    <h4>Źródła zdarzeń</h4>
+    <div class="flow-block">
+      <strong>Centrala i 18 oddziałów</strong><br>
+      <small>VPN, zapory, serwery</small>
+    </div>
+    <div class="flow-block">
+      <strong>Systemy biznesowe</strong><br>
+      <small>ERP/CRM, bazy, poczta</small>
+    </div>
+    <div class="flow-block">
+      <strong>Chmura, usługi publiczne i urządzenia końcowe</strong><br>
+      <small>w tym stanowiska serwisowe</small>
+    </div>
+  </article>
+
+  <article class="flow-col">
+    <h4>Zbieranie i detekcja</h4>
+    <div class="flow-block">
+      <strong>Centralne logi</strong><br>
+      <small>kontrola dostępu i integralności</small>
+    </div>
+    <div class="flow-split">
+      <div class="flow-block">
+        <b>SIEM</b><br>
+        <small>korelacja zdarzeń</small>
+      </div>
+      <div class="flow-block">
+        <b>XDR</b><br>
+        <small>telemetria endpointów, poczty, tożsamości i sieci</small>
+      </div>
+    </div>
+    <div class="flow-block">
+      <strong>Analityk SOC</strong><br>
+      <small>weryfikuje alert i ustala priorytet</small>
+    </div>
+  </article>
+
+  <article class="flow-col">
+    <h4>Reakcja</h4>
+    <div class="flow-block">
+      <strong>SOAR</strong><br>
+      <small>playbooki dla powtarzalnych działań</small>
+    </div>
+    <div class="flow-block">
+      <strong>Zatwierdzenie przez uprawnioną osobę</strong><br>
+      <small>dla działań o większym wpływie</small>
+    </div>
+    <div class="flow-block">
+      <strong>Izolacja urządzenia, blokada wskaźnika lub zgłoszenie</strong><br>
+      <small>nowe zdarzenia wracają do monitoringu</small>
+    </div>
+  </article>
+</div>
+```
+
+**Informacja zwrotna**: wykonane działania są rejestrowane, a nowe zdarzenia ponownie trafiają do monitoringu.
+
+:::{.callout}
+Osobny proces: inwentaryzacja i cykliczne skanowanie podatności → priorytetyzacja oraz przypisanie odpowiedzialnych osób → poprawka i weryfikacja.
+:::
+
+## Zabezpieczenia infrastruktury i systemów
+```{=html}
+<h3>Sieć</h3><ul><li>Oddzielić sieć centrali, oddziałów, serwerów, urządzeń pracowników, gości oraz stanowisk diagnostycznych.</li><li>Zabezpieczyć połączenia oddziałów z centralą szyfrowanymi tunelami VPN i monitorować ich dostępność.</li><li>Stosować zapory sieciowe oraz, w miarę możliwości, systemy wykrywania i blokowania włamań.</li><li>Umieścić stronę, forum i portal partnerów w wydzielonej strefie, oddzielonej od systemów wewnętrznych.</li><li>Zapewnić możliwość odizolowania pojedynczego oddziału lub urządzenia po wykryciu incydentu.</li></ul><h3>Serwery i urządzenia końcowe</h3><ul><li>Stosować ochronę przed złośliwym oprogramowaniem oraz zapory na serwerach i komputerach pracowników.</li><li>Szyfrować dyski laptopów i innych urządzeń przenośnych.</li><li>Ograniczać uprawnienia do zakresu obowiązków i silnie uwierzytelniać dostęp do systemów krytycznych.</li><li>Prowadzić ewidencję urządzeń i aktualizacji oraz regularnie usuwać wykryte podatności.</li><li>Do diagnostyki sprzętu klientów używać wydzielonych stanowisk lub sieci. Traktować podłączane urządzenia jako niezaufane i nie dopuszczać ich bezpośrednio do sieci firmowej ani centralnych baz.</li></ul><h3>Dane i aplikacje</h3><ul><li>Ograniczyć dostęp do danych klientów i historii serwisowej do upoważnionych osób; rejestrować dostęp i zmiany.</li><li>Szyfrować istotne dane podczas przesyłania i przechowywania.</li><li>Chronić stronę i portal partnerów zaporą aplikacyjną WAF, aktualizować je i regularnie sprawdzać pod kątem podatności.</li><li>Rozważyć mechanizmy DLP pomagające wykrywać lub ograniczać nieuprawnione udostępnianie danych klientów i dokumentów organizacji.</li></ul><h3>Kopie zapasowe i ciągłość działania</h3><ul><li>Regularnie kopiować ERP/CRM, bazy danych, historię serwisową i kluczowe dokumenty.</li><li>Oddzielić kopie od codziennej sieci użytkowników i ograniczyć możliwość ich modyfikacji lub usunięcia.</li><li>Okresowo sprawdzać odtwarzanie danych oraz opisać kolejność przywracania usług po awarii lub ataku.</li></ul></section>
+```
+
+## Powiązanie zabezpieczeń z zagrożeniami
+```{=html}
+<table><thead><tr><th>Zagrożenie</th><th>Proponowana odpowiedź technologiczna</th></tr></thead><tbody><tr><td><strong>Ransomware</strong></td><td>Ochrona stacji i serwerów, segmentacja, monitoring SIEM/XDR i odseparowane kopie zapasowe.</td></tr><tr><td><strong>Złośliwe oprogramowanie na sprzęcie klienta</strong></td><td>Wydzielone stanowiska i sieć diagnostyczna, kontrola podłączanych urządzeń i możliwość ich izolacji.</td></tr><tr><td><strong>Phishing i kradzież poświadczeń</strong></td><td>Silne uwierzytelnianie, monitoring logowań, ochrona poczty i alerty o nietypowym dostępie.</td></tr><tr><td><strong>Atak na stronę lub portal partnerów</strong></td><td>WAF, wydzielenie strefy publicznej, aktualizacje i regularne skanowanie podatności.</td></tr><tr><td><strong>Rozprzestrzenienie incydentu między oddziałem a centralą</strong></td><td>Segmentacja, szyfrowane połączenia, centralny monitoring i możliwość odłączenia pojedynczego oddziału.</td></tr><tr><td><strong>Awaria lub utrata danych</strong></td><td>Kopie zapasowe, testy odtwarzania i plan przywracania najważniejszych usług.</td></tr></tbody></table></section>
+
+```
+## Priorytety koncepcyjne
+:::{.callout}
+Proponowana kolejność: najpierw ochrona i kopie baz danych, ERP/CRM oraz stanowisk diagnostycznych; następnie segmentacja oddziałów i centralne zbieranie logów; później rozwój SIEM/XDR, automatyzacji SOC i zabezpieczeń usług publicznych. To kolejność koncepcyjna, nie gotowa specyfikacja wdrożenia.
+:::
+:::{.callout-warning}
+Materiał koncepcyjny do dalszego opracowania. Docelowy zakres i kolejność wdrożeń powinny wynikać z zatwierdzonej analizy ryzyka.
+:::
