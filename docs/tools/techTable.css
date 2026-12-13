@@ -1,0 +1,65 @@
+:root {
+  --bg: #101820;
+  --panel: #17232d;
+  --ink: #edf3f2;
+  --muted: #b5c3c4;
+  --line: #34444d;
+  --green: #157347;
+  --mint: #c9efda;
+  --amber: #e8c88c;
+}
+table {
+  width: 100%;
+  margin: 16px 0 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .93rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+th, td {
+  padding: 14px 15px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--green);
+  background: #1b2a34;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+td:first-child {
+  width: 28%;
+  color: var(--mint);
+  font-weight: 650;
+}
+body.quarto-dark td:first-child {
+  color: var(--mint);
+}
+
+/* Light mode (flatly) */
+body.quarto-light td:first-child {
+  color: var(--green);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) td { background: rgb(255 255 255 / 2%); }
+
+
+/* Styl do Zabezpieczenia infrastruktury i systemów */
+ul {
+  margin: 0 0 12px;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin: 0 0 10px;
+  padding-left: .25rem;
+}
+li::marker { color: var(--green); }
