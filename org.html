@@ -340,8 +340,18 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#polityki-bezpieczeństwa" id="toc-polityki-bezpieczeństwa" class="nav-link active" data-scroll-target="#polityki-bezpieczeństwa">Polityki bezpieczeństwa</a></li>
+  <li><a href="#wykrywanie-incydentów" id="toc-wykrywanie-incydentów" class="nav-link" data-scroll-target="#wykrywanie-incydentów">Wykrywanie incydentów</a>
+  <ul class="collapse">
+  <li><a href="#hierarchia-in-house-soc-i-vsoc" id="toc-hierarchia-in-house-soc-i-vsoc" class="nav-link" data-scroll-target="#hierarchia-in-house-soc-i-vsoc">Hierarchia In-house SOC i vSOC</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -366,8 +376,59 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>W firmie w ochronę firmy wchodzi hierarchiczna warstwa in-house SOC oraz wirtualne SOC. Samo in-house SOC (znajdujące się w głównej siedzibie w Poznaniu) dzieli się właściwie na trzy poziomy, opisane poniżej.</p>
+<section id="polityki-bezpieczeństwa" class="level2">
+<h2 class="anchored" data-anchor-id="polityki-bezpieczeństwa">Polityki bezpieczeństwa</h2>
+<p><strong>Polityka bezpieczeństwa fizycznego i środowiskowego</strong> – określa zasady kontroli dostępu, monitoringu, zabezpieczeń przeciwpożarowych</p>
+<p><strong>Polityka bezpieczeństwa środowiska serwisowego i stacji roboczych</strong> – ważne dla pracy firmy, określa ściśle zasady podłączania, diagnostyki oraz czyszczenia sprzętu klientów, zawarte jest tutaj określone stosowanie wirtualnych sieci lokalnych (vlanów) podczas serwisowania, w celu uniknięcia rozprzestrzeniania się dalej wirusów.</p>
+<p><strong>Polityka klasyfikacji i obsługi danych</strong> – zasady rozdzielania danych firmy z danymi klientów udostępnionych w serwisowanych urządzeniach, oznaczania ich w celu uniknięcia nieuprawnionego wglądu, zgodnie z Europejskimi wytycznymi RODO.</p>
+<p><strong>Polityka reakcji na incydenty</strong> –kluczowe dla funkcjonowania SOC. Jest to zbiór dokładnie opisanych zasad reagowania na alerty In-house SOC. Określa relacje poziomów SOC, ich uprawnienia, procedury usuwania zagrożeń oraz izolacji zasobów, a także moment przekazywania zagrożeń do warstw wyżej.</p>
+<p><strong>Ogólna polityka bezpieczeństwa informacji</strong> – fundament ochrony zasobów. Określa zasady gospodarowania i udostępniania danych w centrali oraz oddziałach terenowych, definiuje podział ról pomiędzy In-House SOC a vSOC oraz wymagania prawne i biznesowe.</p>
+<p><strong>Polityka kontroli dostępu</strong> – definiuje reguły uwierzytelniania (w tym MFA) oraz nadawania uprawnień zgodnie z zasadą najmniejszych przywilejów, gwarantując brak dostępu stanowisk serwisowych w oddziałach do krytycznych baz danych w Poznaniu.</p>
+</section>
+<section id="wykrywanie-incydentów" class="level2">
+<h2 class="anchored" data-anchor-id="wykrywanie-incydentów">Wykrywanie incydentów</h2>
+<ul>
+<li><p>zgłoszenia od pracowników oraz lokalnych koordynatorów bezpieczeństwa w oddziałach (np. zaobserwowanie nietypowego zachowania diagnozowanego sprzętu klienta)</p></li>
+<li><p>analiza i korelacja logów z monitorowanych systemów w centrali i oddziałach za pomocą systemu SIEM</p></li>
+<li><p>wykrywanie oparte na sygnaturach znanych zagrożeń (istotne przy skanowaniu nośników klientów)</p></li>
+<li><p>wykrywanie anomalii, rozumianych jako odstępstwa od zdefiniowanego profilu zachowań sieci i systemów (np. nietypowy ruch sieciowy z oddziału terenowego w kierunku baz danych w Poznaniu)</p></li>
+<li><p>analiza danych z zewnętrznych kanałów wywiadu zagrożeń (Threat Intelligence)</p></li>
+<li><p>analiza telemetrii i zdarzeń z agentów EDR zainstalowanych na stacjach roboczych oraz serwerach.</p></li>
+</ul>
+<p>Każde zagrożenie jest analizowane indywidualnie – analizowany jest zakres, waga zagrożenia. Kluczowe jest określenie zakresu, gdyż pozwala to zastrzec zasoby i ograniczyć możliwe rozprzestrzenianie się wirusa, lub też innego zagrożenia. Prowadzone są również logi i inne materiały dowodowe, które pozwalają na późniejszą analizę możliwych słabych punktów i zapobieganie przyszłym atakom.</p>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Pętla sprzężenia zwrotnego - wnioski z każdego obsłużonego incydentu zasilają pętlę sprzężenia zwrotnego – prowadzą do aktualizacji reguł detekcji w systemie SIEM (przez Tier 3), zaostrzenia procedur serwisowych oraz modyfikacji szkoleń pracowniczych.</p>
+</div>
+</div>
+</div>
+<section id="hierarchia-in-house-soc-i-vsoc" class="level3">
+<h3 class="anchored" data-anchor-id="hierarchia-in-house-soc-i-vsoc">Hierarchia In-house SOC i vSOC</h3>
+<ol type="1">
+<li><p>Tier 1 - Ciągły monitoring alertów w systemach SIEM oraz EDR, wstępna weryfikacja zgłoszeń (triage), eliminacja fałszywych alarmów</p></li>
+<li><p>Tier 2 – Analiza alertów, znajdowanie przyczyny oraz izolowanie zasobów zagrożonych atakiem</p></li>
+<li><p>Tier 3 – Threat hunting oraz walka z zaawansowanymi zagrożeniami, tworzenie oraz optymalizacja reguł monitorujących alerty</p></li>
+<li><p>Wsparcie vSOC (Poznań i oddziały terenowe) – administratorzy sieci, baz danych i chmury w centrali wdrażają zmiany konfiguracyjne na zlecenie SOC, natomiast lokalni koordynatorzy w oddziałach odpowiadają za natychmiastową fizyczną izolację zainfekowanego sprzętu klienta.</p></li>
+</ol>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Zgodność z wymogami prawnymi (w szczególności RODO) oraz normami branżowymi (m.in. ISO/IEC 27001) zapewniana jest poprzez cykliczną analizę luk (Gap Analysis), audyty wewnętrzne i zewnętrzne, obowiązkowe szkolenia pracowników oraz centralny system klasy GRC (Governance, Risk, and Compliance) wspierający zarządzanie ryzykiem i ładem informacyjnym.</p>
+</div>
+</div>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
