@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Koncepcja ataków – Dokumentacja SOC</title>
+<title>Koncepcja ataków – Dokumentacja SOC</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./tech.html" rel="prev">
+<link href="./incident.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -80,6 +80,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="tools/optionBox-inf.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -253,7 +254,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./atak.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./atak.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -326,12 +327,18 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Warstwa technologii</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./incident.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Reagowanie na incydenty</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./atak.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></span></a>
   </div>
 </li>
     </ul>
@@ -339,8 +346,14 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#kontekst-i-profil-organizacji-atakowanej" id="toc-kontekst-i-profil-organizacji-atakowanej" class="nav-link active" data-scroll-target="#kontekst-i-profil-organizacji-atakowanej">Kontekst i profil organizacji atakowanej</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -348,7 +361,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Koncepcja ataków</span></h1>
+<h1 class="title"><span class="chapter-title">Koncepcja ataków</span></h1>
 </div>
 
 
@@ -365,8 +378,862 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="kontekst-i-profil-organizacji-atakowanej" class="level2">
+<h2 class="anchored" data-anchor-id="kontekst-i-profil-organizacji-atakowanej">Kontekst i profil organizacji atakowanej</h2>
+<p><strong>POLATOM</strong> jest międzynarodową spółką surowcową prowadzącą poszukiwania geologiczne, eksploatację złóż uranu oraz wstępne przetwarzanie materiału do postaci koncentratu uranowego. Siedziba główna organizacji znajduje się w Polsce, a działalność operacyjna obejmuje m.in. zakład ISR w Kazachstanie i kopalnię konwencjonalną w Australii.</p>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Działalność POLATOM opiera się zarówno na systemach informatycznych (IT), jak i technologiach operacyjnych (OT), które wspierają nadzór i przebieg procesów przemysłowych. W strukturze organizacji funkcjonują m.in. Operacje Górnicze, Przetwarzanie, IT, OT/Automatyka oraz Bezpieczeństwo - cyber i fizyczne. Organizacja współpracuje również z zewnętrznymi firmami serwisowymi i technicznymi.</p>
+</div>
+</div>
+</div>
+<div class="tabs">
+  <button class="tab active" onclick="zmienTab(0)">Atak 1 - Spear Phising</button>
+  <button class="tab" onclick="zmienTab(1)">Atak 2 - IT OT</button>
+ <button class="tab" onclick="zmienTab(2)">Atak 3 - Manipulacja danymi i DDOS</button>
+  <!-- <button class="tab" onclick="zmienTab(3)">Atak 4</button>  -->
+</div>
+
+<div class="tab-content active">
+  <div style="line-height: 1.55;">
+    <h2 style="margin-top: 0; margin-bottom: 12px;" class="anchored">Spear phishing</h2>
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      <strong>Analiza zagrożeń · model Cyber Kill Chain</strong> — koncepcja scenariusza ataku spear phishing na pracownika OT/Automatyki w POLATOM.
+    </p>
+
+    
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">Profil i cel scenariusza ataku</h3>
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Parametr</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Charakterystyka scenariusza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Rodzaj ataku</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Ukierunkowany spear phishing, czyli wiadomość przygotowana z myślą o konkretnym pracowniku OT/Automatyki.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Główny cel</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Pracownik działu OT/Automatyka POLATOM, uczestniczący w obsłudze lub nadzorze infrastruktury przemysłowej.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Punkt wejścia</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Służbowa poczta elektroniczna lub inny wykorzystywany w pracy kanał komunikacji.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Przynęta</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Wiadomość pozornie związana z obowiązkami pracownika, np. zgłoszeniem serwisowym, aktualizacją dokumentacji technicznej albo informacją od zewnętrznego wykonawcy.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Zamierzony rezultat</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Uzyskanie dostępu do informacji i konta pracownika, a w konsekwencji realizacja kolejnych etapów rozpoznania i penetracji środowiska organizacji.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Potencjalna motywacja</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Pozyskanie informacji o środowisku przemysłowym, dokumentacji technicznej oraz wykorzystanie przejętego dostępu do dalszych działań przeciwko organizacji.</td>
+</tr>
+</tbody>
+</table>
 
 
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">Przebieg ataku w ujęciu Cyber Kill Chain</h3>
+    <ul style="margin-top: 4px; margin-bottom: 14px; padding-left: 20px;">
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 1: Reconnaissance (Rozpoznanie)</strong> — Zbieranie ogólnodostępnych informacji o POLATOM, strukturze organizacyjnej spółki, jej działalności przemysłowej oraz współpracy z firmami zewnętrznymi. Identyfikacja działu OT/Automatyka, Operacji Górniczych i Przetwarzania, a także analiza publicznych danych o projektach, rekrutacji, przetargach i usługach serwisowych. Na tej podstawie następuje skuteczne ustalenie kontekstu pracy wybranego pracownika i opracowanie wiarygodnego pretekstu do kontaktu.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 2: Weaponization (Przygotowanie przynęty)</strong> — Przygotowanie, w oparciu o wyniki udanego rozpoznania, wiadomości bezpośrednio nawiązującej do typowych obowiązków pracownika OT. Korespondencja pozoruje wymianę informacji dotyczącą dokumentacji technicznej, zgłoszenia serwisowego, harmonogramu przeglądu lub materiałów przekazywanych przez zewnętrznego wykonawcę oraz zawiera odnośnik do strony podszywającej się pod firmowy zasób albo załącznik przedstawiany jako dokument roboczy.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 3: Delivery (Dostarczenie)</strong> — Skuteczne dostarczenie przygotowanej wiadomości bezpośrednio do skrzynki wybranego pracownika OT/Automatyki, bez blokady po stronie mechanizmów pocztowych. Korespondencja sprawia wrażenie pochodzącej od współpracownika, przełożonego lub kontraktora realizującego prace serwisowe i sugeruje pilną potrzebę zapoznania się z dokumentem lub sprawdzenia informacji związanej z bieżącym zadaniem.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 4: Exploitation (Wykorzystanie)</strong> — Uznanie wiadomości za wiarygodną przez pracownika w następstwie jej skutecznego dostarczenia oraz wejście w interakcję z treścią otwarcie załącznika lub przejście do wskazanego zasobu. W rezultacie dochodzi do ujawnienia danych logowania albo przejęcia kontroli nad stacją roboczą, przy założeniu braku barier technicznych powstrzymujących wykonanie ładunku lub przejęcie poświadczeń.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 5: Installation (Instalacja / utrwalenie dostępu)</strong> 
+        Utrwalenie dostępu do przejętego konta oraz stacji roboczej pracownika po skutecznym wykorzystaniu podatności lub poświadczeń. W scenariuszu przyjmuje się pełne powodzenie tego kroku uzyskanie stabilnego dostępu do skrzynki pocztowej i środowiska roboczego pracownika, w tym do zasobów OT pozostających w zasięgu jego uprawnień, bez ingerencji ze strony systemów wykrywania czy kontroli dostępu.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 6: Command and Control C2 (Dowodzenie i kontrola)</strong> — Ustanowienie, w oparciu o utrwalony dostęp, niezakłóconej komunikacji z przejętym kontem i stacją roboczą, co pozwala na zdalny wgląd w zasoby dostępne dla pracownika oraz ciągłe obserwowanie jego korespondencji. Następuje swobodne poznawanie nazewnictwa zasobów, obiegu dokumentacji, relacji z wykonawcami oraz sposobu zgłaszania i realizacji prac serwisowych.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Etap 7: Actions on Objectives (Realizacja celu)</strong> — Realizacja celu końcowego w wyniku nieprzerwanego powodzenia wszystkich wcześniejszych faz i pozyskanie informacji dotyczących środowiska OT, w szczególności dokumentacji technicznej, danych o instalacjach, zgłoszeń serwisowych oraz organizacji prac. Zdobyty dostęp i zgromadzone materiały stanowią bezpośrednią bazę do dalszej penetracji środowiska organizacji oraz poszukiwania kolejnych zasobów powiązanych z infrastrukturą operacyjną.
+      </li>
+    </ul>
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">Podsumowanie koncepcji</h3>
+    <p style="margin-top: 0; margin-bottom: 0;">
+      Przedstawiony scenariusz opisuje ukierunkowany atak spear phishing na pracownika OT/Automatyki POLATOM przy założeniu pełnego powodzenia każdego kolejnego etapu i bez uwzględniania wewnętrznych zabezpieczeń organizacji. Atakujący skutecznie wykorzystuje informacje o działalności spółki i pracy działu OT, dostarcza wiarygodną przynętę, przejmuje konto i stację roboczą pracownika, utrwala dostęp, a następnie swobodnie pozyskuje informacje o środowisku operacyjnym jako punkt wyjścia do dalszych działań.
+    </p>
+  </div>
+</div>
+
+    
+<div class="tab-content">
+  <div style="line-height: 1.55;">
+
+    <h2 style="margin-top: 0; margin-bottom: 12px;" class="anchored">
+      Insider Threat – Operacja Silent Vein
+    </h2>
+
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      <strong>Analiza zagrożeń · model Cyber Kill Chain</strong>
+      — scenariusz infiltracji infrastruktury IT/OT POLATOM
+      z wykorzystaniem podstawionego pracownika.
+    </p>
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+      Motyw i cel ataku
+    </h3>
+
+    <p>
+      Konkurencyjna organizacja działająca w branży surowcowej
+      chce osłabić pozycję rynkową POLATOM, powodując straty
+      finansowe i zakłócenia w działalności operacyjnej.
+      W tym celu zleca przeprowadzenie operacji infiltracji
+      przedsiębiorstwa z wykorzystaniem podstawionego pracownika.
+    </p>
+
+    <p>
+      <strong>Głównym celem operacji</strong> jest uzyskanie
+      nieautoryzowanego dostępu do środowiska OT, obejmującego
+      systemy SCADA, stacje inżynierskie oraz infrastrukturę
+      zarządzania automatyką przemysłową.
+    </p>
+
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+      Profil i cel scenariusza ataku
+    </h3>
+
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Parametr</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Charakterystyka scenariusza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Rodzaj ataku</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Insider Threat / Advanced Persistent Threat (APT).</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Główny cel</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Infrastruktura IT/OT POLATOM, ze szczególnym uwzględnieniem systemów zarządzania automatyką przemysłową.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Punkt wejścia</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Proces rekrutacji i zatrudnienie podstawionego pracownika.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Postać atakującego</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Osoba posiadająca kwalifikacje techniczne, działająca na rzecz konkurencyjnej organizacji.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Główne środowisko</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Sieć korporacyjna IT w Polsce oraz środowiska przemysłowe zakładów w Kazachstanie i Australii.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Potencjalne cele techniczne</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Serwery SCADA, PLC, HMI, stacje inżynierskie, systemy Historian oraz infrastruktura zdalnego wsparcia.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Zamierzony rezultat</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Uzyskanie nieautoryzowanego dostępu do zasobów organizacji i możliwości oddziaływania na środowisko OT.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Potencjalna motywacja</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Osłabienie pozycji konkurencyjnej POLATOM i wywołanie strat finansowych.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+      Rekonesans organizacji
+    </h3>
+
+    <p>
+      Na potrzeby scenariusza przyjęto następujące informacje
+      dotyczące struktury i infrastruktury POLATOM:
+    </p>
+
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Obszar</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Ustalenia i założenia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Centrala – Polska</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Centralne zarządzanie organizacją, administracja IT, zarządzanie tożsamością oraz koordynacja oddziałów zagranicznych.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Zakład ISR – Kazachstan</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Środowisko przemysłowe wykorzystujące automatykę, systemy pomiarowe i nadzorcze.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Kopalnia – Australia</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Lokalna infrastruktura automatyki, monitorowania oraz zarządzania procesami wydobywczymi.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Dostawcy zewnętrzni</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Podmioty odpowiedzialne za serwis, aktualizacje i wsparcie techniczne infrastruktury.</td>
+</tr>
+</tbody>
+</table>
+
+
+    <p>
+      Przyjmuje się istnienie wspólnego systemu zarządzania
+      tożsamością oraz centralnych usług IT. Komunikacja pomiędzy
+      siecią korporacyjną a wybranymi segmentami OT odbywa się
+      za pośrednictwem kontrolowanych punktów dostępu.
+    </p>
+
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+      Przyjęte założenia infrastrukturalne
+    </h3>
+
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Element</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Przyjęta funkcja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">PLC</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Sterowanie lokalnymi urządzeniami i procesami przemysłowymi.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">SCADA</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Nadzór nad procesami przemysłowymi i prezentowanie danych operatorom.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">HMI</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Interfejs operatorski do monitorowania i obsługi procesów.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Engineering Workstation</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Stanowisko inżynierskie wykorzystywane do zarządzania konfiguracją automatyki.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Historian</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Przechowywanie historycznych danych procesowych.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">IT/OT Gateway</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Kontrolowany punkt komunikacji pomiędzy środowiskami IT i OT.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+    
+
+<h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+  Przebieg ataku – Cyber Kill Chain
+</h3>
+
+<p>
+  Operacja Silent Vein zostaje przeprowadzona z wykorzystaniem
+  podstawionego pracownika zatrudnionego w centrali POLATOM.
+  Celem jest stopniowe wykorzystanie jego pozycji w organizacji,
+  poznanie zależności pomiędzy infrastrukturą IT i OT oraz
+  uzyskanie możliwości oddziaływania na systemy przemysłowe
+  zakładów zagranicznych.
+</p>
+
+<ol style="padding-left: 22px;">
+
+  <li style="margin-bottom: 18px;">
+    <strong>Reconnaissance – Rozpoznanie</strong>
+
+    <p>
+      Na podstawie przyjętych założeń dotyczących organizacji
+      ustalono następujące informacje:
+    </p>
+
+    <ul>
+      <li>Centrala w Polsce odpowiada za administrację IT
+      oraz koordynację działalności zagranicznych oddziałów.</li>
+      <li>Zakład w Kazachstanie wykorzystuje systemy automatyki
+      do monitorowania procesów wydobywczych.</li>
+      <li>Kopalnia w Australii posiada własne lokalne środowisko
+      przemysłowe oraz systemy nadzoru.</li>
+      <li>Obsługa techniczna infrastruktury jest częściowo
+      realizowana przez zewnętrznych dostawców.</li>
+      <li>W organizacji funkcjonują centralne usługi tożsamości
+      i kontrolowane kanały komunikacji IT/OT.</li>
+    </ul>
+
+    <p><strong>Wykorzystanie informacji:</strong></p>
+
+    <p>
+      Atakujący wybiera centralę w Polsce jako początkowy
+      punkt operacji. Jest ona organizacyjnym węzłem łączącym
+      administrację IT z oddziałami zagranicznymi. Zamiast
+      koncentrować się na pojedynczym urządzeniu przemysłowym,
+      celem staje się poznanie zależności pomiędzy centralą,
+      zespołami technicznymi i zakładami.
+    </p>
+
+    <p>
+      Za najbardziej interesujący obszar uznaje się dział
+      odpowiedzialny za utrzymanie infrastruktury IT oraz
+      współpracę z administratorami systemów przemysłowych.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak informacji o strukturze centrali</strong>
+      <p style="margin-bottom: 0;">
+        Jeżeli nie można ustalić zależności pomiędzy centralą
+        i zakładami, jako alternatywny obszar rozpoznania
+        przyjmuje się jeden zakład zagraniczny. Operacja
+        rozpoczyna się wówczas od ustalenia jego struktury
+        technicznej i relacji z centralnym działem IT.
+      </p>
+    </div>
+  </li>
+
+
+  <li style="margin-bottom: 18px;">
+    <strong>Weaponization – Przygotowanie</strong>
+
+    <p>
+      Grupa APT przygotowuje koncepcję infiltracji poprzez
+      zatrudnienie podstawionego pracownika. Na potrzeby
+      scenariusza przyjmuje się, że POLATOM prowadzi rekrutację
+      na stanowiska związane z administracją i utrzymaniem
+      infrastruktury informatycznej.
+    </p>
+
+    <p>
+      Wybrany zostaje profil specjalisty IT posiadającego
+      doświadczenie w administracji systemami, obsłudze
+      infrastruktury serwerowej i współpracy z zespołami
+      technicznymi.
+    </p>
+
+    <p><strong>Wykorzystanie ustaleń:</strong></p>
+
+    <p>
+      Stanowisko związane z utrzymaniem infrastruktury
+      zostaje wybrane ze względu na naturalny kontakt
+      z administratorami, dokumentacją techniczną,
+      systemami zgłoszeń i procesami utrzymania środowiska.
+      Podstawiony pracownik ma stanowić wewnętrzny punkt
+      dostępu do informacji organizacyjnych i technicznych.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak odpowiedniego stanowiska</strong>
+      <p style="margin-bottom: 0;">
+        Jeżeli organizacja nie prowadzi rekrutacji w obszarze
+        IT, scenariusz zakłada wybór stanowiska technicznego
+        powiązanego z obsługą systemów lub współpracą
+        z dostawcami infrastruktury.
+      </p>
+    </div>
+  </li>
+
+
+  <li style="margin-bottom: 18px;">
+    <strong>Delivery – Dostarczenie</strong>
+
+    <p>
+      Podstawiony pracownik przechodzi proces rekrutacji
+      i zostaje zatrudniony w centrali POLATOM jako specjalista
+      ds. utrzymania infrastruktury IT.
+    </p>
+
+    <p>
+      W ramach standardowego wdrożenia otrzymuje:
+    </p>
+
+    <ul>
+      <li>konto w systemie zarządzania tożsamością;</li>
+      <li>służbową skrzynkę pocztową;</li>
+      <li>dostęp do systemu zgłoszeń IT;</li>
+      <li>stanowisko robocze i podstawowe narzędzia administracyjne;</li>
+      <li>dostęp do dokumentacji i zasobów przypisanych
+      do wykonywanych obowiązków.</li>
+    </ul>
+
+    <p><strong>Wykorzystanie uzyskanej pozycji:</strong></p>
+
+    <p>
+      Pracownik uzyskuje legalną obecność w organizacji.
+      Od tej chwili scenariusz nie opiera się na zewnętrznym
+      kontakcie z firmą, lecz na wykorzystaniu informacji
+      i możliwości wynikających z codziennej pracy.
+      Szczególne znaczenie mają kontakty z administratorami
+      oraz zespołami odpowiedzialnymi za utrzymanie systemów
+      w oddziałach zagranicznych.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak zatrudnienia</strong>
+      <p style="margin-bottom: 0;">
+        W przypadku niepowodzenia rekrutacji operacja
+        przechodzi do alternatywnego scenariusza wykorzystującego
+        relacje organizacji z zewnętrznymi wykonawcami.
+        Nie zakłada się jednak uzyskania dostępu do ich
+        systemów ani infrastruktury POLATOM.
+      </p>
+    </div>
+  </li>
+
+
+  <li style="margin-bottom: 18px;">
+    <strong>Exploitation – Wykorzystanie</strong>
+
+    <p>
+      Podstawiony pracownik rozpoczyna wykonywanie obowiązków
+      w dziale IT. W ramach przyjętych założeń scenariusza
+      ma kontakt z następującymi zasobami:
+    </p>
+
+    <ul>
+      <li><strong>System zgłoszeń IT:</strong> informacje
+      o awariach, zmianach konfiguracji i osobach
+      odpowiedzialnych za poszczególne systemy.</li>
+
+      <li><strong>Dokumentacja techniczna:</strong> opisy
+      infrastruktury, zależności pomiędzy usługami oraz
+      procedury utrzymania.</li>
+
+      <li><strong>Dokumentacja oddziałów:</strong> informacje
+      o lokalnych administratorach, systemach przemysłowych
+      i zakresie wsparcia centrali.</li>
+
+      <li><strong>Dokumentacja dostawców:</strong> zakres
+      odpowiedzialności firm serwisowych oraz obsługiwane
+      przez nie elementy infrastruktury.</li>
+    </ul>
+
+    <p><strong>Wykorzystanie informacji:</strong></p>
+
+    <p>
+      Zebrane informacje pozwalają odtworzyć organizacyjną
+      mapę infrastruktury. Atakujący ustala, które zespoły
+      odpowiadają za poszczególne systemy, gdzie znajduje
+      się odpowiedzialność za środowisko OT oraz jakie
+      zależności występują pomiędzy centralą a zakładami.
+    </p>
+
+    <p>
+      W scenariuszu ustalono, że zakład w Kazachstanie
+      korzysta z lokalnego systemu SCADA, stacji HMI
+      oraz stanowiska inżynierskiego. Dane procesowe
+      są przechowywane również w systemie Historian.
+      Obsługa techniczna części infrastruktury odbywa się
+      przy współpracy z centralą i dostawcą zewnętrznym.
+    </p>
+
+    <p>
+      Na tej podstawie jako główny obszar zainteresowania
+      zostaje wybrany zakład w Kazachstanie. Jest on
+      powiązany z centralą i posiada środowisko przemysłowe
+      odpowiadające pierwotnemu celowi operacji.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak dokumentacji OT</strong>
+      <p style="margin-bottom: 0;">
+        Jeśli dokumentacja nie zawiera informacji o systemach
+        przemysłowych, scenariusz wykorzystuje dostępne
+        informacje o strukturze zespołów, odpowiedzialności
+        za utrzymanie oraz współpracy z dostawcami.
+        Szczegółowa mapa OT pozostaje niekompletna, ale
+        możliwe jest wskazanie obszaru odpowiedzialnego
+        za jej obsługę.
+      </p>
+    </div>
+  </li>
+
+
+  <li style="margin-bottom: 18px;">
+    <strong>Installation – Utrwalenie dostępu</strong>
+
+    <p>
+      W tej części scenariusza przyjmuje się, że dotychczasowy
+      dostęp pracownika do zasobów IT zostaje wykorzystany
+      do uzyskania nieautoryzowanego dostępu do dodatkowych
+      zasobów organizacji.
+    </p>
+
+    <p>
+      W ćwiczeniu jako przykładowe obszary naruszenia
+      wskazuje się:
+    </p>
+
+    <ul>
+      <li>nieautoryzowane uprawnienia do zasobów administracyjnych;</li>
+      <li>niezatwierdzone konto serwisowe;</li>
+      <li>naruszenie zasad dostępu do dokumentacji technicznej;</li>
+      <li>nieautoryzowany dostęp do zasymulowanego środowiska
+      administracyjnego OT.</li>
+    </ul>
+
+    <p><strong>Wykorzystanie uzyskanego dostępu:</strong></p>
+
+    <p>
+      W ramach ćwiczenia przyjmuje się, że operacja
+      osiągnęła trwały punkt dostępu w symulowanym
+      środowisku IT. Umożliwia to przejście do kolejnego
+      etapu i analizę zależności pomiędzy zasobami
+      administracyjnymi a infrastrukturą przemysłową.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak trwałego punktu dostępu</strong>
+      <p style="margin-bottom: 0;">
+        Jeśli utrzymanie dostępu nie powiedzie się,
+        scenariusz zakłada krótkotrwałą obecność w środowisku.
+        Operacja wykorzystuje wówczas wcześniej ustalone
+        informacje i przechodzi do symulowanego etapu
+        końcowego bez zakładania trwałej obecności.
+      </p>
+    </div>
+  </li>
+
+
+  <li style="margin-bottom: 18px;">
+    <strong>Command and Control – Dowodzenie i kontrola</strong>
+
+    <p>
+      Atakujący posiada już dostęp do symulowanego środowiska
+      IT. Kolejnym celem jest uzyskanie obrazu zależności
+      pomiędzy infrastrukturą centrali i zakładu w Kazachstanie.
+    </p>
+
+    <p>
+      W ramach scenariusza ustalono następujące zależności:
+    </p>
+
+    <ul>
+      <li>centralne usługi IT obsługują tożsamość pracowników;</li>
+      <li>lokalny zespół zakładu odpowiada za bieżącą obsługę
+      systemów przemysłowych;</li>
+      <li>wybrane zadania serwisowe realizowane są przez
+      zewnętrznego dostawcę;</li>
+      <li>system Historian przechowuje dane dotyczące
+      przebiegu procesów przemysłowych;</li>
+      <li>komunikacja pomiędzy IT i OT jest kontrolowana
+      i odbywa się za pośrednictwem wyznaczonych punktów.</li>
+    </ul>
+
+    <p><strong>Wykorzystanie ustaleń:</strong></p>
+
+    <p>
+      Atakujący uzyskuje wiedzę o organizacji komunikacji
+      i wskazuje elementy infrastruktury, które mają
+      największe znaczenie dla realizacji celu.
+      W scenariuszu za kluczowe uznaje się stację
+      inżynierską, serwer SCADA oraz system Historian.
+    </p>
+
+    <p>
+      Na potrzeby ćwiczenia przyjmuje się, że komunikacja
+      z symulowanym środowiskiem OT jest dostępna
+      w kontrolowanym zakresie.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak dostępu do środowiska OT</strong>
+      <p style="margin-bottom: 0;">
+        Jeżeli nie zostanie uzyskany dostęp do symulowanego
+        środowiska OT, operacja zachowuje dostęp do środowiska
+        IT i kończy się częściowym powodzeniem. W dalszej
+        części ćwiczenia prezentowany jest wpływ kompromitacji
+        IT na poufność dokumentacji i ciągłość obsługi
+        technicznej zakładu.
+      </p>
+    </div>
+  </li>
+
+
+  <li style="margin-bottom: 18px;">
+    <strong>Actions on Objectives – Realizacja celu</strong>
+
+    <p>
+      Ostatni etap zakłada, że grupa osiągnęła dostęp
+      do przygotowanego na potrzeby ćwiczenia środowiska OT.
+      Jako cele końcowe operacji wskazano:
+    </p>
+
+    <ul>
+      <li><strong>SCADA:</strong> uzyskanie nieautoryzowanego
+      dostępu do informacji o stanie procesów przemysłowych.</li>
+
+      <li><strong>Historian:</strong> pozyskanie przykładowych
+      danych historycznych dotyczących pracy zakładu.</li>
+
+      <li><strong>Stacja inżynierska:</strong> uzyskanie
+      dostępu do symulowanej dokumentacji konfiguracji
+      automatyki.</li>
+
+      <li><strong>HMI:</strong> uzyskanie możliwości
+      obserwowania przykładowych ekranów operatorskich.</li>
+
+      <li><strong>PLC:</strong> wykazanie w środowisku
+      laboratoryjnym ryzyka nieautoryzowanego wpływu
+      na konfigurację sterowników.</li>
+    </ul>
+
+    <p><strong>Rezultat operacji:</strong></p>
+
+    <p>
+      Operacja Silent Vein kończy się powodzeniem.
+      Podstawiony pracownik uzyskał wewnętrzną pozycję
+      w organizacji, grupa zdobyła informacje o strukturze
+      infrastruktury IT/OT, a następnie osiągnęła dostęp
+      do symulowanego środowiska przemysłowego.
+    </p>
+
+    <p>
+      W ramach ćwiczenia potwierdzono możliwość naruszenia
+      poufności danych technicznych, uzyskania dostępu
+      do informacji procesowych oraz stworzenia ryzyka
+      dla integralności i dostępności systemów przemysłowych.
+      Nie wykonuje się rzeczywistych zmian w konfiguracji
+      sterowników ani ingerencji w działające procesy.
+    </p>
+
+    <div style="border-left: 3px solid #d6a64f; padding: 10px 12px; margin-top: 10px; background: rgba(214,166,79,0.08);">
+      <strong>Wariant B – Brak możliwości oddziaływania na PLC</strong>
+      <p style="margin-bottom: 0;">
+        Jeżeli środowisko ćwiczeniowe nie umożliwia
+        symulacji ingerencji w sterowniki, rezultat końcowy
+        obejmuje dostęp do SCADA, Historian i dokumentacji
+        technicznej. Cel związany z bezpośrednim wpływem
+        na sterowanie procesem zostaje uznany za
+        nieosiągnięty.
+      </p>
+    </div>
+  </li>
+
+</ol>
+
+
+
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+      Potencjalne skutki kompromitacji
+    </h3>
+
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Obszar</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Potencjalne konsekwencje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Infrastruktura IT</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Nieautoryzowany dostęp do kont, dokumentacji i systemów.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">SCADA / HMI</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Utrata wiarygodności danych i zakłócenie nadzoru nad procesami.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">PLC</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Ryzyko nieautoryzowanych zmian konfiguracji sterowników.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Zakłady zagraniczne</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Zakłócenie dostępności systemów automatyki i monitorowania procesów.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">
+      Podsumowanie
+    </h3>
+
+    <p style="margin-top: 0; margin-bottom: 0;">
+      Operacja Silent Vein zakłada infiltrację POLATOM poprzez
+      podstawionego pracownika, stopniowe uzyskiwanie dostępu
+      do zasobów IT oraz próbę osiągnięcia dostępu do środowiska OT.
+      Ostatecznym zamiarem jest osłabienie działalności operacyjnej
+      przedsiębiorstwa i wywołanie strat finansowych.
+    </p>
+
+  </div>
+</div>
+
+
+
+
+<div class="tab-content">
+  <div style="line-height: 1.55;">
+    <h2 style="margin-top: 0; margin-bottom: 12px;" class="anchored">Manipulacja danymi i DDoS</h2>
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      <strong>Analiza zagrożeń · scenariusz wieloetapowy</strong> — próba zmiany danych środowiskowych oraz możliwe dalsze działania zależne od tego, czy zmiana zostanie zablokowana, czy opublikowana.
+    </p>
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">1. Kontekst organizacji</h3>
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      <strong>POLATOM</strong> to międzynarodowa organizacja z branży surowcowej i energetycznej. Działa w Polsce, Kazachstanie i Australii, m.in. przy poszukiwaniu i wydobyciu uranu oraz jego przetwarzaniu.
+    </p>
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      Organizacja udostępnia publiczne usługi, w tym dane środowiskowe przez API. Klienci, partnerzy i inne osoby mogą z nich korzystać, by sprawdzić informacje o działalności firmy.
+    </p>
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      Atakowanym elementem jest publiczne API, przez które odbiorcy pobierają dane środowiskowe. Scenariusz zakłada dwa możliwe skutki dla tej samej usługi: nieuprawnioną zmianę publikowanych informacji albo czasowe uniemożliwienie dostępu do nich.
+    </p>
+    <p style="margin-top: 0; margin-bottom: 14px; padding: 10px 12px; border-left: 4px solid #6c757d;">
+      <strong>Założenie wymagające potwierdzenia:</strong> publiczne API najczęściej służy wyłącznie do odczytu. Próba zmiany danych musiałaby więc dotyczyć źródła danych lub procesu ich publikacji, a nie samego odczytowego interfejsu. Opis organizacji nie potwierdza podatności takiego procesu ani możliwości uzyskania do niego nieuprawnionego dostępu.
+    </p>
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">2. Profil i cel scenariusza ataku</h3>
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Parametr scenariusza</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Charakterystyka w realiach POLATOM-u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Cel operacyjny</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Podważyć wiarygodność publikowanych danych. Jeśli zmiana zostanie zablokowana, zakłócić dostęp do API. Jeśli dane zostaną zmienione, dodatkowy DDoS może utrudnić ich weryfikację i sprostowanie.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Motywacja i korzyść</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Scenariusz zakłada próbę wymuszenia okupu. Sama zmiana danych lub DDoS nie gwarantują uzyskania pieniędzy. Działania mają wywołać presję przez utratę zaufania do publikacji, przerwę w dostępie, koszty obsługi incydentu i widoczność problemu. Żądanie zapłaty zostaje powiązane z obietnicą przerwania działań lub groźbą ich ponowienia.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Skutek dla odbiorców</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Jeśli zmiana się powiedzie, odbiorcy mogą zobaczyć nieprawidłowe informacje. Jeśli nastąpi też DDoS, mogą mieć trudności z pobraniem aktualnych danych i sprawdzeniem sprostowań. Gdy manipulacja zostanie zablokowana, pozostaje ryzyko niedostępności API.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Granice scenariusza</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Opis jest koncepcyjny. Nie potwierdzono, że API przyjmuje zapisy, że proces publikacji jest podatny ani że niedostępność usługi wpływa na produkcję lub systemy OT.</td>
+</tr>
+</tbody>
+</table>
+
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">3. Przebieg ataku i mapowanie MITRE ATT&amp;CK</h3>
+    <p style="margin-top: 0; margin-bottom: 10px;">
+      Po próbie zmiany danych przebieg rozdziela się na dwa warianty. DDoS może być użyty po zablokowaniu manipulacji albo — jeśli dane zostały zmienione — jako dodatkowy sposób utrzymania presji. Nie jest automatycznym następstwem żadnego z tych zdarzeń.
+    </p>
+
+    <ul style="margin-top: 4px; margin-bottom: 14px; padding-left: 20px;">
+      <li style="margin-bottom: 8px;">
+        <strong>Etap 1: Wybór celu</strong> — Jako cel scenariusza przyjęto publiczne API z danymi środowiskowymi, których dostępność i wiarygodność są widoczne dla odbiorców zewnętrznych. Poza zakresem pozostają systemy sterujące procesami przemysłowymi.
+      </li>
+      <li style="margin-bottom: 8px;">
+        <strong>Etap 2: Próba zmiany publikowanych informacji</strong> — W tym etapie podejmowana jest próba naruszenia wiarygodności danych środowiskowych. Jej wynik wyznacza dalszy przebieg scenariusza.
+        <ul style="margin-top: 4px; margin-bottom: 6px; padding-left: 20px;">
+          <li style="margin-bottom: 4px;"><strong>2.1 Wybór zbioru danych.</strong> Wybrany zostaje konkretny rodzaj danych środowiskowych publikowanych przez API. Naruszenie ich wiarygodności ma stanowić pierwszy sposób wywarcia presji.</li>
+          <li style="margin-bottom: 4px;"><strong>2.2 Ustalenie punktu publikacji.</strong> Scenariusz zakłada, że dane pochodzą z odrębnego źródła lub procesu publikacji. Sam publiczny interfejs API może udostępniać wyłącznie odczyt, więc nie należy zakładać, że pozwala on zmieniać rekordy.</li>
+          <li style="margin-bottom: 4px;"><strong>2.3 Nieuprawniona próba zmiany.</strong> Podejmowana jest próba ingerencji w źródło danych lub proces publikacji. Nie określono konkretnej podatności ani sposobu uzyskania dostępu, ponieważ materiał o organizacji nie zawiera takich informacji.</li>
+          <li style="margin-bottom: 4px;"><strong>2.4 Weryfikacja wyniku.</strong> Próba może zostać odrzucona przez kontrolę dostępu lub sprawdzenie poprawności danych. W drugim wariancie zabezpieczenia nie zatrzymują zmiany i nieprawidłowe informacje trafiają do publicznej publikacji.</li>
+        </ul>
+        <strong>Wariant A — zmiana zablokowana:</strong> zmienione dane nie trafiają do odbiorców. Jako kolejny krok może zostać podjęty DDoS, aby mimo niepowodzenia wywrzeć presję i zażądać okupu.
+        <br>
+        <strong>Wariant B — zmiana opublikowana:</strong> odbiorcy mogą przez pewien czas korzystać z nieprawidłowych informacji. Należy wówczas ustalić zakres zmian, przywrócić wiarygodne dane i poinformować odbiorców o sprostowaniu. DDoS może zostać dodatkowo użyty w celu utrudnienia dostępu do danych i komunikatu o korekcie. Nie jest to jednak konieczne do osiągnięcia skutku manipulacji.
+      </li>
+      <li style="margin-bottom: 8px;">
+        <strong>Etap 3: Wybór dalszego działania</strong> — W przypadku zablokowania zmiany DDoS stanowi alternatywny sposób wywarcia presji. W przypadku opublikowania zmienionych danych DDoS może zostać użyty dodatkowo, aby utrudnić odbiorcom weryfikację informacji i ograniczyć dostęp do sprostowania. W obu wariantach zakładanym celem pozostaje wymuszenie finansowe.
+      </li>
+      <li style="margin-bottom: 8px;">
+        <strong>Etap 4: Zakłócenie dostępności API</strong> — Atak DDoS powoduje przeciążenie publicznej usługi i może spowolnić jej działanie lub uniemożliwić pobieranie danych. Jeśli wcześniej opublikowano błędne informacje, niedostępność może opóźnić ich weryfikację przez odbiorców. Skala zakłócenia zależy od odporności usługi oraz ochrony zapewnianej przez jej dostawcę.
+      </li>
+      <li style="margin-bottom: 8px;">
+        <strong>Etap 5: Wymuszenie okupu</strong> — Żądanie zapłaty zostaje powiązane z przerwaniem DDoS lub nieponawianiem działań. W wariancie, w którym zmienione dane zostały opublikowane, może pojawić się również groźba ponownej ingerencji. Zakłada się, że koszty przestoju, korekty danych i obsługi incydentu mogą skłonić organizację do ustępstwa. Jest to jedynie oczekiwany rezultat; zapłata nie zapewnia zakończenia ataku.
+      </li>
+    </ul>
+
+    <h3 style="margin-top: 16px; margin-bottom: 6px;" class="anchored">Mapowanie poszczególnych kroków do MITRE ATT&amp;CK</h3>
+    
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px; width: 28%;">Krok scenariusza</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; border: 1px solid #d0d7de; padding: 8px 10px;">Mapowanie i uzasadnienie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Etap 1: wybór publicznego API</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px"><a href="https://attack.mitre.org/techniques/T1594/"><strong>T1594 — Search Victim-Owned Websites</strong></a> · taktyka Reconnaissance. Pasuje, jeśli rozpoznanie polega na przeglądaniu publicznej strony organizacji w celu znalezienia informacji o jej usługach.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Etap 2.1: wybór zbioru danych</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px"><strong>T1594 — Search Victim-Owned Websites</strong> · rozpoznanie informacji opublikowanych przez organizację, o ile zbiór jest opisany na jej stronie.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Etap 2.2: ustalenie procesu publikacji</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px"><strong>T1594 — Search Victim-Owned Websites</strong> może pasować do analizy publicznych opisów usługi. Samo ustalenie procesu jest elementem rozpoznania, a nie osobną techniką.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Etap 2.3: próba zmiany danych</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px"><a href="https://attack.mitre.org/techniques/T1565/"><strong>T1565 — Data Manipulation</strong></a> · taktyka Impact. To mapowanie dotyczy próby nieuprawnionej zmiany danych lub ich publikacji.</td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Etap 4: DDoS</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px"><a href="https://attack.mitre.org/techniques/T1498/"><strong>T1498 — Network Denial of Service</strong></a> · taktyka Impact. MITRE wskazuje, że ataki DoS mogą być wykorzystywane m.in. do wymuszeń.</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #d0d7de; padding: 8px 10px; font-weight: 600">Etap 5: żądanie okupu</td>
+<td style="border: 1px solid #d0d7de; padding: 8px 10px">Samo żądanie zapłaty nie jest tu mapowane jako osobna technika ATT&amp;CK. Jest motywem towarzyszącym DDoS; mapowanie techniczne pozostaje przy T1498.</td>
+</tr>
+</tbody>
+</table>
+
+
+    <p style="margin-top: 12px; margin-bottom: 0; font-size: 0.9em; color: #555b61;">
+      POLATOM · Analiza scenariusza: manipulacja danych i DDoS — Materiał koncepcyjny
+    </p>
+  </div>
+</div>
+
+<!-- <div class="tab-content">Treść 4</div>  -->
+<script>
+function zmienTab(n) {
+  document.querySelectorAll('.tab').forEach((el, i) => {
+    el.classList.toggle('active', i === n);
+  });
+
+  document.querySelectorAll('.tab-content').forEach((el, i) => {
+    el.classList.toggle('active', i === n);
+  });
+}
+</script>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -784,8 +1651,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./tech.html" class="pagination-link" aria-label="Warstwa technologii">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Warstwa technologii</span></span>
+      <a href="./incident.html" class="pagination-link" aria-label="Reagowanie na incydenty">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Reagowanie na incydenty</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

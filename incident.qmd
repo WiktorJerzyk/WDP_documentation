@@ -1,0 +1,25 @@
+---
+number-sections: false
+---
+# Reagowanie na incydenty
+1. Detection – Wykrycie
+   
+   SIEM, EDR, zgłoszenie pracownika lub alert systemowy.
+2. Triage – Weryfikacja
+   
+   Tier 1 sprawdza wiarygodność alertu, zakres i priorytet.
+3. Analysis – Analiza
+   
+   Tier 2 ustala charakter, przyczynę i zasięg incydentu.
+4. Containment – Ograniczenie
+   
+   Odpowiedzialny zespół ogranicza wpływ incydentu na pozostałe zasoby.
+5. Eradication – Usunięcie
+   
+   Usunięcie przyczyny incydentu i zabezpieczenie środowiska.
+6. Recovery – Przywrócenie
+   
+   Przywrócenie usług, kontrola poprawności działania i monitoring.
+7. Lessons Learned – Wnioski
+   
+   Raport końcowy, aktualizacja reguł SIEM, procedur i szkoleń.
